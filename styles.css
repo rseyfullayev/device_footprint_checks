@@ -24,7 +24,7 @@ body {
 }
 
 .page-shell {
-  width: min(1040px, calc(100% - 48px));
+  width: min(880px, calc(100% - 56px));
   margin: 0 auto;
 }
 
@@ -141,7 +141,7 @@ footer a { color: var(--accent); font-weight: 650; text-decoration: none; }
 footer a:hover { text-decoration: underline; }
 
 @media (max-width: 620px) {
-  .page-shell { width: min(100% - 32px, 1040px); }
+  .page-shell { width: min(100% - 32px, 880px); }
   .hero { padding: 54px 0 42px; }
   section { padding: 34px 0; }
   .table-heading { align-items: flex-start; flex-direction: column; }

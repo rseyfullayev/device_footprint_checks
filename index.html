@@ -22,7 +22,7 @@
       </div>
       <div class="note-card">
         <span class="note-mark" aria-hidden="true">i</span>
-        <p><strong>Verification plan prepared.</strong> Results are pending. Add dated news, changes to the setup, or decisions from the professor here as the project progresses.</p>
+        <p>No project updates posted yet.</p>
       </div>
     </section>
 
@@ -32,7 +32,7 @@
         <h2 id="overview-title">What is being checked</h2>
       </div>
       <p class="body-copy">The central question is whether a cropped or shrinking design can outperform direct optimisation at the same final footprint and comparable compute. The checks below cover direct-start headroom, matched method comparisons, silicon fill, the minimum-size band, and a reproducibility audit.</p>
-      <div class="spec-line"><span>Reference specification</span><strong>Transmission &gt; −0.2 dB · Crosstalk &lt; −20 dB</strong><small>Placeholder values; confirm with the professor before treating them as application requirements.</small></div>
+      <div class="spec-line"><span>Reference specification</span><strong>Transmission &gt; −0.2 dB · Crosstalk &lt; −20 dB</strong><small>Placeholder specification for the two-channel demultiplexer.</small></div>
     </section>
 
     <section class="checks" aria-labelledby="checks-title">
@@ -47,32 +47,31 @@
             <tr>
               <th scope="row"><span class="check-number">01</span>Direct-start headroom</th>
               <td><span class="badge planned">Planned</span></td>
-              <td>Optimise directly at 2.5 µm from at least six varied starts; repeat at 2.0 µm if compute allows. Compare best and median performance and the improvement from the first three to all six starts.</td>
+              <td>Six varied direct starts at 2.5 µm, with an optional second sweep at 2.0 µm. Best and median performance, plus the improvement from three to six starts.</td>
             </tr>
             <tr>
               <th scope="row"><span class="check-number">02</span>Crop and area-loss paths</th>
               <td><span class="badge planned">Planned</span></td>
-              <td>Compare binarised crop and area-loss designs with direct runs at matching sizes (2.0–3.5 µm) and matched iteration budgets. Keep inside-out squeeze results separate if available.</td>
+              <td>Binarised crop and area-loss designs alongside direct runs at matching sizes (2.0–3.5 µm) and iteration budgets. Inside-out squeeze results remain a separate method.</td>
             </tr>
             <tr>
               <th scope="row"><span class="check-number">03</span>Silicon fill fraction</th>
               <td><span class="badge planned">Planned</span></td>
-              <td>Measure fill fraction from saved crop-path designs and matching direct designs. Plot it against footprint, using one documented threshold and consistent geometry masks.</td>
+              <td>Fill fraction traces from saved crop-path and matching direct designs, using one threshold and consistent geometry masks.</td>
             </tr>
             <tr>
               <th scope="row"><span class="check-number">04</span>Minimum-size band</th>
               <td><span class="badge optional">If compute allows</span></td>
-              <td>Run six direct starts at each of 3.1, 3.2, 3.3, and 3.4 µm. Report how many pass both limits at each size and treat the minimum as a range across starts.</td>
+              <td>Six direct starts at each of 3.1, 3.2, 3.3, and 3.4 µm. Pass counts at each size define a minimum-size range across starts.</td>
             </tr>
             <tr>
               <th scope="row"><span class="check-number">05</span>Code and rerun audit</th>
               <td><span class="badge planned">Planned</span></td>
-              <td>Run the documented solver/map checks, reproduce two stored readouts, rerun one headroom optimisation, and inspect the solver and binarised evaluation path.</td>
+              <td>Solver and map checks, two stored readouts, one reproduced headroom optimisation, and review of the solver and binarised evaluation path.</td>
             </tr>
           </tbody>
         </table>
       </div>
-      <p class="table-footnote">Every reported result will include solver, pixel size, refractive indices, filter and projection, iteration budget, initialisation, final size, transmission, and crosstalk.</p>
     </section>
 
     <footer>
