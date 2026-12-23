@@ -103,6 +103,20 @@ h2 {
 
 .body-copy { max-width: 780px; margin-bottom: 24px; color: #45524e; }
 
+.claim {
+  max-width: 780px;
+  margin: 22px 0 16px;
+  padding: 18px 20px;
+  border-left: 3px solid var(--accent);
+  background: var(--accent-soft);
+  color: #344c43;
+}
+.claim strong { color: #214b3d; }
+.macro-table th:first-child { min-width: 170px; }
+.macro-table td { font-variant-numeric: tabular-nums; }
+.macro-table td:nth-child(2), .macro-table td:nth-child(3) { white-space: nowrap; }
+.badge.failed { background: #f8e8e5; color: #963f33; }
+
 .spec-line {
   display: grid;
   grid-template-columns: 170px 1fr;
@@ -132,8 +146,8 @@ tbody td:last-child { color: #52605b; font-size: .88rem; line-height: 1.55; }
 .check-number { display: block; margin-bottom: 4px; color: #7b8a84; font-size: .7rem; letter-spacing: .08em; }
 
 .badge { display: inline-block; padding: 4px 9px; border-radius: 999px; font-size: .72rem; font-weight: 700; white-space: nowrap; }
-.badge.planned { background: var(--amber-soft); color: var(--amber); }
-.badge.optional { background: #edf0f5; color: #53647d; }
+.badge.unfinished { background: var(--amber-soft); color: var(--amber); }
+.badge.complete { background: #e8f3ed; color: #2c7050; }
 .table-footnote { margin: 14px 0 0; color: var(--muted); font-size: .79rem; }
 
 footer { display: flex; justify-content: space-between; gap: 16px; padding: 25px 0 34px; color: var(--muted); font-size: .82rem; }
