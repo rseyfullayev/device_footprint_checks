@@ -1,83 +1,232 @@
 <!doctype html>
 <html lang="en">
-<head>
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="description" content="Independent verification plan for professor-assigned photonic device footprint checks.">
-  <title>Device Footprint Checks</title>
-  <link rel="stylesheet" href="styles.css">
-</head>
-<body>
-  <main class="page-shell">
-    <header class="hero">
-      <p class="eyebrow">Research verification · 2D FDFD</p>
-      <h1>Device footprint checks</h1>
-      <p class="intro">An independent, task-by-task review of the professor’s proposed checks for footprint optimisation in a two-channel wavelength demultiplexer.</p>
-    </header>
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta
+      name="description"
+      content="Independent verification plan for professor-assigned photonic device footprint checks."
+    />
+    <title>Device Footprint Checks</title>
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <main class="page-shell">
+      <header class="hero">
+        <p class="eyebrow">Research verification · 2D FDFD</p>
+        <h1>Device footprint checks</h1>
+        <p class="intro">
+          Five macroexperiments translating the professor’s findings into
+          direct-run comparisons, saved-data readouts, and solver checks.
+        </p>
+      </header>
 
-    <section class="updates" aria-labelledby="updates-title">
-      <div class="section-heading">
-        <p class="eyebrow">Project notes</p>
-        <h2 id="updates-title">Updates</h2>
-      </div>
-      <div class="note-card">
-        <span class="note-mark" aria-hidden="true">i</span>
-        <p>No project updates posted yet.</p>
-      </div>
-    </section>
+      <section class="updates" aria-labelledby="updates-title">
+        <div class="section-heading">
+          <p class="eyebrow">Project notes</p>
+          <h2 id="updates-title">Current state</h2>
+        </div>
+        <div class="note-card">
+          <p>
+            23 December 2026 · M01’s claim now checks whether best-of-6 is
+            within 0.10 dB of best-of-96, with cumulative best-T macrochecks at
+            6, 18, 36, 54 and 96 starts. The dB results are pending: no
+            full-budget cluster pilot has been submitted. M01 simulation code
+            is present locally; the 2.0 µm run remains optional.
+          </p>
+        </div>
+      </section>
 
-    <section class="overview" aria-labelledby="overview-title">
-      <div class="section-heading">
-        <p class="eyebrow">Purpose</p>
-        <h2 id="overview-title">What is being checked</h2>
-      </div>
-      <p class="body-copy">The central question is whether a cropped or shrinking design can outperform direct optimisation at the same final footprint and comparable compute. The checks below cover direct-start headroom, matched method comparisons, silicon fill, the minimum-size band, and a reproducibility audit.</p>
-      <div class="spec-line"><span>Reference specification</span><strong>Transmission &gt; −0.2 dB · Crosstalk &lt; −20 dB</strong><small>Placeholder specification for the two-channel demultiplexer.</small></div>
-    </section>
+      <section class="overview" aria-labelledby="overview-title">
+        <div class="section-heading">
+          <p class="eyebrow">Purpose</p>
+          <h2 id="overview-title">What is being checked</h2>
+        </div>
+        <p class="body-copy">
+          The central question is whether a cropped or shrinking design can
+          outperform direct optimisation at the same final footprint and
+          comparable compute. M01 and M04 use the professor’s 25 nm, two-channel
+          FDFD setup. M02 and M03 follow the student’s separate 40 nm Ceviche
+          model, so their absolute values are read only within that model.
+        </p>
+        <div class="spec-line">
+          <span>Reference specification</span
+          ><strong>Transmission &gt; −0.2 dB · Crosstalk &lt; −20 dB</strong
+          ><small
+            >Placeholder specification for the two-channel demultiplexer.</small
+          >
+        </div>
+      </section>
 
-    <section class="checks" aria-labelledby="checks-title">
-      <div class="section-heading table-heading">
-        <div><p class="eyebrow">Verification work</p><h2 id="checks-title">Check status</h2></div>
-        <span class="status-key"><span class="status-dot"></span> Plan ready · results pending</span>
-      </div>
-      <div class="table-wrap">
-        <table>
-          <thead><tr><th scope="col">Check</th><th scope="col">Result</th><th scope="col">Detail</th></tr></thead>
-          <tbody>
-            <tr>
-              <th scope="row"><span class="check-number">01</span>Direct-start headroom</th>
-              <td><span class="badge planned">Planned</span></td>
-              <td>Six varied direct starts at 2.5 µm, with an optional second sweep at 2.0 µm. Best and median performance, plus the improvement from three to six starts.</td>
-            </tr>
-            <tr>
-              <th scope="row"><span class="check-number">02</span>Crop and area-loss paths</th>
-              <td><span class="badge planned">Planned</span></td>
-              <td>Binarised crop and area-loss designs alongside direct runs at matching sizes (2.0–3.5 µm) and iteration budgets. Inside-out squeeze results remain a separate method.</td>
-            </tr>
-            <tr>
-              <th scope="row"><span class="check-number">03</span>Silicon fill fraction</th>
-              <td><span class="badge planned">Planned</span></td>
-              <td>Fill fraction traces from saved crop-path and matching direct designs, using one threshold and consistent geometry masks.</td>
-            </tr>
-            <tr>
-              <th scope="row"><span class="check-number">04</span>Minimum-size band</th>
-              <td><span class="badge optional">Optional</span></td>
-              <td>Six direct starts at each of 3.1, 3.2, 3.3, and 3.4 µm. Pass counts at each size define a minimum-size range across starts.</td>
-            </tr>
-            <tr>
-              <th scope="row"><span class="check-number">05</span>Code and rerun audit</th>
-              <td><span class="badge planned">Planned</span></td>
-              <td>Solver and map checks, two stored readouts, one reproduced headroom optimisation, and review of the solver and binarised evaluation path.</td>
-            </tr>
-          </tbody>
-        </table>
-      </div>
-    </section>
+      <section class="m01-readout" aria-labelledby="m01-title">
+        <div class="section-heading">
+          <p class="eyebrow">Macroexperiment 01 · 2.5 µm</p>
+          <h2 id="m01-title">Direct optimisation leaves little room</h2>
+        </div>
+        <p class="claim">
+          <strong>Finding 2 · <span id="m01-claim-result">Pending</span>:</strong>
+          the best binarised device from the
+          first six balanced, diverse starts is within 0.10 dB of the best found
+          across all 96 starts. This tests the six declared initialization
+          families; it does not establish a global optimum.
+        </p>
+        <p class="body-copy">
+          Score each start by weaker-channel transmission from a fresh
+          simulation of its final binary device. Crosstalk and the placeholder
+          specification are logged beside the score, but do not exclude a run
+          from the best-T comparison. The local simulator and optimizer are
+          present in <code>fdfd.py</code>, <code>device.py</code> and
+          <code>engine.py</code>; the full-budget cluster campaign is still
+          pending.
+        </p>
+        <div class="table-wrap">
+          <table class="macro-table">
+            <thead>
+              <tr>
+                <th scope="col">Cumulative starts</th>
+                <th scope="col">Best T (dB)</th>
+                <th scope="col">Gap to best of 96 (dB)</th>
+                <th scope="col">Macrocheck</th>
+              </tr>
+            </thead>
+            <tbody id="m01-macrochecks-body">
+              <tr>
+                <th scope="row">6</th><td>—</td><td>—</td>
+                <td><span class="badge unfinished">Pending</span></td>
+              </tr>
+              <tr>
+                <th scope="row">18</th><td>—</td><td>—</td>
+                <td><span class="badge unfinished">Pending</span></td>
+              </tr>
+              <tr>
+                <th scope="row">36</th><td>—</td><td>—</td>
+                <td><span class="badge unfinished">Pending</span></td>
+              </tr>
+              <tr>
+                <th scope="row">54</th><td>—</td><td>—</td>
+                <td><span class="badge unfinished">Pending</span></td>
+              </tr>
+              <tr>
+                <th scope="row">96 · reference</th><td>—</td><td>0.00</td>
+                <td><span class="badge unfinished">Pending data</span></td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+        <p class="table-footnote">
+          For 6, 18, 36 and 54 starts, Pass means the gap is ≤ 0.10 dB; Fail
+          means it is &gt; 0.10 dB. Finding 2 is decided by the best-of-6 row.
+          Starts are balanced across six families. The 2.0 µm run is optional
+          and will be reported separately if compute allows.
+        </p>
+      </section>
 
-    <footer>
-      <span>Device Footprint Checks</span>
-      <a href="https://github.com/rseyfullayev/device_footprint_checks">Source repository <span aria-hidden="true">↗</span></a>
-    </footer>
-  </main>
-</body>
+      <section class="checks" aria-labelledby="checks-title">
+        <div class="section-heading table-heading">
+          <div>
+            <p class="eyebrow">Verification work</p>
+            <h2 id="checks-title">Check status</h2>
+          </div>
+          <span class="status-key"
+            ><span class="status-dot"></span> Macroexperiments · not
+            finished</span
+          >
+        </div>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th scope="col">Check</th>
+                <th scope="col">Result</th>
+                <th scope="col">Detail</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <th scope="row">
+                  <span class="check-number">01</span>M01 · Direct-start
+                  headroom
+                </th>
+                <td><span class="badge unfinished">Not finished</span></td>
+                <td>
+                  Direct optimisation at 2.5 µm from 96 starts: near-grey,
+                  uniform random, Perlin, 3-pixel smooth, 8-pixel smooth and
+                  multiscale noise, 16 seeds each. The 12 full-budget pilot
+                  runs get a separate convergence readout before the remaining
+                  84 are submitted. Each gets 3000 updates; final filtered
+                  density is thresholded at 0.5 and simulated as binary. The
+                  macrochecks compare cumulative best T after 6, 18, 36, 54
+                  and 96 starts; the best-of-6 gap to best-of-96 decides
+                  Finding 2 at the 0.10 dB threshold.
+                </td>
+              </tr>
+              <tr>
+                <th scope="row">
+                  <span class="check-number">02</span>M02 · Student crop and
+                  matched controls
+                </th>
+                <td><span class="badge unfinished">Not finished</span></td>
+                <td>
+                  Compare the student’s fixed-grid Ceviche crop with direct and
+                  same-area fixed-mask controls at 1310/1550 nm and matched
+                  update budgets. The saved crop removes 8.35 percentage points
+                  of active support, but its historical/current reader metrics
+                  disagree; this is a replay issue, not a method verdict. One
+                  update smoke is saved; matched controls remain to run.
+                </td>
+              </tr>
+              <tr>
+                <th scope="row">
+                  <span class="check-number">03</span>M03 · Silicon fill versus
+                  active support
+                </th>
+                <td><span class="badge unfinished">Not finished</span></td>
+                <td>
+                  Separate mask support from binary silicon fill. Saved baseline
+                  fill is 54.79%; crop support is 91.65%, total silicon fill
+                  37.27%, and within-mask fill 40.64%. Eight silicon pixels lie
+                  just outside the mask after blur/projection. A path trend needs
+                  new density and mask snapshots.
+                </td>
+              </tr>
+              <tr>
+                <th scope="row">
+                  <span class="check-number">04</span>M04 · Minimum-size pass
+                  band
+                </th>
+                <td><span class="badge unfinished">Not finished</span></td>
+                <td>
+                  Sweep 3.1, 3.2, 3.3 and 3.4 µm with 24 starts at each size
+                  (six families × four seeds). A 24-run pilot uses one seed per
+                  family and size; review its metrics and traces before the
+                  other 72 runs. Report pass counts out of 24 after final binary
+                  re-simulation at threshold 0.5.
+                </td>
+              </tr>
+              <tr>
+                <th scope="row">
+                  <span class="check-number">05</span>M05 · Solver and readout
+                  audit
+                </th>
+                <td><span class="badge unfinished">Not finished</span></td>
+                <td>
+                  Record environment and source hashes; check a waveguide, binary
+                  device, adjoint gradient and squeeze map; replay two stored
+                  readouts and one 2.0 µm headroom line; inspect solver and
+                  binarised evaluation. No audit results are collected yet.
+                </td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+
+      <footer>
+        <span>Device Footprint Checks</span>
+        <a href="https://github.com/rseyfullayev/device_footprint_checks"
+          >Source repository <span aria-hidden="true">↗</span></a
+        >
+      </footer>
+    </main>
+  </body>
 </html>
