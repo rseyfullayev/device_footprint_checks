@@ -54,11 +54,94 @@
           model, so their absolute values are read only within that model.
         </p>
         <div class="spec-line">
-          <span>Reference specification</span
-          ><strong>Transmission &gt; −0.2 dB · Crosstalk &lt; −20 dB</strong
+          <span>Professor-model device specification</span
+          ><strong>Pass only if T &gt; −0.2 dB AND XT &lt; −20 dB</strong
           ><small
-            >Placeholder specification for the two-channel demultiplexer.</small
+            >Placeholder spec used for the professor-model demultiplexer runs
+            M01 and M04. Both conditions must hold on the freshly simulated
+            binary device. M01 pilot: 0 of 12 passed (No). This device spec is
+            separate from Finding 2’s best-of-6 versus best-of-96 gap check.</small
           >
+        </div>
+      </section>
+
+      <section class="experiment-map" aria-labelledby="experiment-map-title">
+        <div class="section-heading">
+          <p class="eyebrow">Five macroexperiments · two model tracks</p>
+          <h2 id="experiment-map-title">Where each experiment fits</h2>
+          <p class="body-copy">
+            M01, M04 and M05 use the professor’s 25 nm Hz-FDFD code. M02 and
+            M03 use the student’s separate 40 nm Ez-Ceviche model. Absolute
+            optical metrics are not compared across these model tracks.
+          </p>
+        </div>
+
+        <div class="experiment-track">
+          <div class="track-heading">
+            <div>
+              <p class="eyebrow">Track A · Professor model</p>
+              <h3>25 nm 2D Hz-FDFD · two-channel demultiplexer</h3>
+            </div>
+            <p>1530 nm → lower output · 1570 nm → upper output</p>
+          </div>
+          <div class="table-wrap">
+            <table class="experiment-map-table">
+              <thead>
+                <tr><th scope="col">Experiment</th><th scope="col">Footprint / data</th><th scope="col">Question</th><th scope="col">Current state</th></tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <th scope="row">M01 · Direct-start headroom</th>
+                  <td>2.5 µm square (100 × 100 pixels); 96 starts across six initialization families.</td>
+                  <td>Is best-of-6 within 0.10 dB of best-of-96?</td>
+                  <td><span class="badge in-progress">Pilot 12/96 complete</span><br />Best-of-6 to best-of-12 gain: 0.0049 dB. Remaining 84 have not been submitted.</td>
+                </tr>
+                <tr>
+                  <th scope="row">M04 · Minimum-size pass band</th>
+                  <td>3.1, 3.2, 3.3 and 3.4 µm squares; 24 starts per size.</td>
+                  <td>How does spec-pass frequency change across these footprints?</td>
+                  <td><span class="badge unfinished">Cluster campaign not started</span><br />Local smoke and pilot validator are ready.</td>
+                </tr>
+                <tr>
+                  <th scope="row">M05 · Solver and readout audit</th>
+                  <td>Professor solver, stored binary devices and a documented 2.0 µm line.</td>
+                  <td>Can stored results be replayed, and do solver and adjoint checks meet their tolerances?</td>
+                  <td><span class="badge unfinished">Not started</span></td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+
+        <div class="experiment-track">
+          <div class="track-heading">
+            <div>
+              <p class="eyebrow">Track B · Student model</p>
+              <h3>40 nm 2D Ez-Ceviche · crop and material analysis</h3>
+            </div>
+            <p>1310 and 1550 nm · 220 × 220 simulation cells · 176 × 176 design cells</p>
+          </div>
+          <div class="table-wrap">
+            <table class="experiment-map-table">
+              <thead>
+                <tr><th scope="col">Experiment</th><th scope="col">Footprint / data</th><th scope="col">Question</th><th scope="col">Current state</th></tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <th scope="row">M02 · Crop and matched controls</th>
+                  <td>Saved baseline and trainable crop on the same 176 × 176 design grid, plus equal-compute direct and same-area fixed-mask controls.</td>
+                  <td>Does the crop improve routing against matched direct controls under one pinned metric definition?</td>
+                  <td><span class="badge in-progress">Artifacts audited; smoke complete</span><br />Matched multi-start comparison remains unfinished.</td>
+                </tr>
+                <tr>
+                  <th scope="row">M03 · Silicon fill vs active support</th>
+                  <td>Saved baseline/crop density and mask arrays in the student design region.</td>
+                  <td>How do active support, total silicon fill and within-mask fill differ and evolve?</td>
+                  <td><span class="badge in-progress">Saved final pair measured</span><br />Path snapshots and fill trends remain unfinished.</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
         </div>
       </section>
 
@@ -206,104 +289,30 @@
         </div>
       </section>
 
-      <section class="checks" aria-labelledby="checks-title">
-        <div class="section-heading table-heading">
-          <div>
-            <p class="eyebrow">Verification work</p>
-            <h2 id="checks-title">Check status</h2>
-          </div>
-          <span class="status-key"
-            ><span class="status-dot"></span> Macroexperiments · not
-            finished</span
-          >
+      <section class="change-log" aria-labelledby="change-log-title">
+        <div class="section-heading">
+          <p class="eyebrow">Timestamped notes</p>
+          <h2 id="change-log-title">Change log and check-ins</h2>
+          <p class="body-copy">
+            Project changes and personal check-ins are recorded here in
+            Europe/Istanbul time. Personal notes are added when shared.
+          </p>
         </div>
-        <div class="table-wrap">
-          <table>
-            <thead>
-              <tr>
-                <th scope="col">Check</th>
-                <th scope="col">Result</th>
-                <th scope="col">Detail</th>
-              </tr>
-            </thead>
-            <tbody>
-              <tr>
-                <th scope="row">
-                  <span class="check-number">01</span>M01 · Direct-start
-                  headroom
-                </th>
-                <td><span class="badge unfinished">Not finished</span></td>
-                <td>
-                  Direct optimisation at 2.5 µm from 96 starts: near-grey,
-                  uniform random, Perlin, 3-pixel smooth, 8-pixel smooth and
-                  multiscale noise, 16 seeds each. The 12 full-budget pilot
-                  runs and their convergence readout are complete; the
-                  remaining 84 have not been submitted. Each gets 3000 updates; final filtered
-                  density is thresholded at 0.5 and simulated as binary. The
-                  macrochecks compare cumulative best T after 6, 18, 36, 54
-                  and 96 starts; the best-of-6 gap to best-of-96 decides
-                  Finding 2 at the 0.10 dB threshold.
-                </td>
-              </tr>
-              <tr>
-                <th scope="row">
-                  <span class="check-number">02</span>M02 · Student crop and
-                  matched controls
-                </th>
-                <td><span class="badge unfinished">Not finished</span></td>
-                <td>
-                  Compare the student’s fixed-grid Ceviche crop with direct and
-                  same-area fixed-mask controls at 1310/1550 nm and matched
-                  update budgets. The saved crop removes 8.35 percentage points
-                  of active support, but its historical/current reader metrics
-                  disagree; this is a replay issue, not a method verdict. One
-                  update smoke is saved; matched controls remain to run.
-                </td>
-              </tr>
-              <tr>
-                <th scope="row">
-                  <span class="check-number">03</span>M03 · Silicon fill versus
-                  active support
-                </th>
-                <td><span class="badge unfinished">Not finished</span></td>
-                <td>
-                  Separate mask support from binary silicon fill. Saved baseline
-                  fill is 54.79%; crop support is 91.65%, total silicon fill
-                  37.27%, and within-mask fill 40.64%. Eight silicon pixels lie
-                  just outside the mask after blur/projection. A path trend needs
-                  new density and mask snapshots.
-                </td>
-              </tr>
-              <tr>
-                <th scope="row">
-                  <span class="check-number">04</span>M04 · Minimum-size pass
-                  band
-                </th>
-                <td><span class="badge unfinished">Not finished</span></td>
-                <td>
-                  Sweep 3.1, 3.2, 3.3 and 3.4 µm with 24 starts at each size
-                  (six families × four seeds). A 24-run pilot uses one seed per
-                  family and size; review its metrics and traces before the
-                  other 72 runs. Report pass counts out of 24 after final binary
-                  re-simulation at threshold 0.5.
-                </td>
-              </tr>
-              <tr>
-                <th scope="row">
-                  <span class="check-number">05</span>M05 · Solver and readout
-                  audit
-                </th>
-                <td><span class="badge unfinished">Not finished</span></td>
-                <td>
-                  Record environment and source hashes; check a waveguide, binary
-                  device, adjoint gradient and squeeze map; replay two stored
-                  readouts and one 2.0 µm headroom line; inspect solver and
-                  binarised evaluation. No audit results are collected yet.
-                </td>
-              </tr>
-            </tbody>
-          </table>
-        </div>
+        <ol class="timeline">
+          <li>
+            <time datetime="2026-12-26T22:05:49+03:00">26 Dec 2026 · 22:05:49 TRT</time>
+            <span class="log-kind">Project update</span>
+            <p>
+              Grouped M01, M04 and M05 under the professor’s 25 nm Hz-FDFD
+              track, and M02 and M03 under the student’s 40 nm Ez-Ceviche track.
+              Specified the professor-model device rule as T &gt; −0.2 dB and
+              XT &lt; −20 dB, both required; the M01 pilot result is No for 0/12
+              starts. Added the complete 12-start M01 pilot table and family
+              convergence summary. Best-of-6 to best-of-12 improved by 0.0049
+              dB; Finding 2 remains pending the best-of-96 result.
+            </p>
+          </li>
+        </ol>
       </section>
 
       <footer>
