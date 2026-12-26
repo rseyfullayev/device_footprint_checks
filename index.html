@@ -28,11 +28,15 @@
         </div>
         <div class="note-card">
           <p>
-            23 December 2026 · M01’s claim now checks whether best-of-6 is
-            within 0.10 dB of best-of-96, with cumulative best-T macrochecks at
-            6, 18, 36, 54 and 96 starts. The dB results are pending: no
-            full-budget cluster pilot has been submitted. M01 simulation code
-            is present locally; the 2.0 µm run remains optional.
+            26 December 2026 · M01’s claim checks whether best-of-6 is within
+            0.10 dB of best-of-96, with cumulative best-T macrochecks at 6, 18,
+            36, 54 and 96 starts. All 12 full-budget pilot tasks completed on
+            Valar. Best-of-6 is −0.8177 dB and best-of-12 is −0.8128 dB, a
+            preliminary 0.0049 dB gain. This is not the final macrocheck:
+            best-of-96 is still pending. None of the 12 pilot devices met the
+            placeholder transmission and crosstalk specification. The
+            remaining 84 starts have not been submitted; 2.0 µm remains
+            separate.
           </p>
         </div>
       </section>
@@ -75,9 +79,12 @@
           simulation of its final binary device. Crosstalk and the placeholder
           specification are logged beside the score, but do not exclude a run
           from the best-T comparison. The local simulator and optimizer are
-          present in <code>fdfd.py</code>, <code>device.py</code> and
-          <code>engine.py</code>; the full-budget cluster campaign is still
-          pending.
+          present in <code>fdfd.py</code> and <code>device.py</code>. The 12-run
+          full-budget pilot has completed on Valar. Its best-of-6 to best-of-12
+          improvement is 0.0049 dB, but the Finding 2 result remains pending
+          until the best-of-96 comparison. None of the 12 pilot devices met the
+            placeholder transmission/crosstalk specification. The pilot
+            tables below contain all 12 completed 3000-update starts.
         </p>
         <div class="table-wrap">
           <table class="macro-table">
@@ -119,6 +126,84 @@
           Starts are balanced across six families. The 2.0 µm run is optional
           and will be reported separately if compute allows.
         </p>
+
+        <div class="pilot-results">
+          <div class="pilot-heading">
+            <p class="eyebrow">M01 · Full-budget pilot · 12 of 96 starts</p>
+            <h3>Pilot results</h3>
+            <p class="body-copy">
+              Every pilot used 3000 updates. Final T and XT are from a fresh
+              simulation after filtering and thresholding the saved design at
+              0.5. “Pass” here refers to the placeholder device specification
+              (T &gt; −0.2 dB and XT &lt; −20 dB), not the Finding 2 macrocheck.
+              None of the 12 devices met that placeholder specification.
+            </p>
+          </div>
+          <div class="table-wrap">
+            <table class="pilot-table">
+              <caption>Per-start final binary-device results and convergence endpoints</caption>
+              <thead>
+                <tr>
+                  <th scope="col">Family</th>
+                  <th scope="col">Seed</th>
+                  <th scope="col">Final T (dB)</th>
+                  <th scope="col">Final XT (dB)</th>
+                  <th scope="col">Spec pass</th>
+                  <th scope="col">FOM at update 49</th>
+                  <th scope="col">FOM at update 2999</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr><th scope="row">grey</th><td>0</td><td>−0.8926</td><td>−17.8651</td><td>No</td><td>0.557362</td><td>0.832550</td></tr>
+                <tr><th scope="row">grey</th><td>1</td><td>−0.8970</td><td>−16.9287</td><td>No</td><td>0.557521</td><td>0.833318</td></tr>
+                <tr><th scope="row">uniform</th><td>0</td><td>−0.8597</td><td>−17.7762</td><td>No</td><td>0.560548</td><td>0.834182</td></tr>
+                <tr><th scope="row">uniform</th><td>1</td><td>−0.9171</td><td>−18.1070</td><td>No</td><td>0.554697</td><td>0.831364</td></tr>
+                <tr><th scope="row">perlin</th><td>0</td><td>−1.1391</td><td>−17.8653</td><td>No</td><td>0.442047</td><td>0.784785</td></tr>
+                <tr><th scope="row">perlin</th><td>1</td><td>−1.2257</td><td>−15.5136</td><td>No</td><td>0.354384</td><td>0.738905</td></tr>
+                <tr><th scope="row">smooth3</th><td>0</td><td>−0.9141</td><td>−17.4990</td><td>No</td><td>0.485081</td><td>0.830620</td></tr>
+                <tr><th scope="row">smooth3</th><td>1</td><td>−0.7422</td><td>−16.9505</td><td>No</td><td>0.478618</td><td>0.827579</td></tr>
+                <tr><th scope="row">smooth8</th><td>0</td><td>−0.8340</td><td>−15.0186</td><td>No</td><td>0.510764</td><td>0.804641</td></tr>
+                <tr><th scope="row">smooth8</th><td>1</td><td>−0.9431</td><td>−16.3375</td><td>No</td><td>0.384648</td><td>0.814922</td></tr>
+                <tr><th scope="row">multiscale</th><td>0</td><td>−0.8177</td><td>−14.9728</td><td>No</td><td>0.426937</td><td>0.806644</td></tr>
+                <tr><th scope="row">multiscale</th><td>1</td><td>−0.8128</td><td>−17.9119</td><td>No</td><td>0.498427</td><td>0.826677</td></tr>
+              </tbody>
+            </table>
+          </div>
+
+          <div class="pilot-heading convergence-heading">
+            <h3>Convergence by initialization family</h3>
+            <p class="body-copy">
+              Median FOM across each family’s two pilot seeds, comparing the
+              first 10 recorded checkpoints with the last 10.
+            </p>
+          </div>
+          <div class="table-wrap">
+            <table class="pilot-table convergence-table">
+              <caption>Family-level median objective change across the pilot</caption>
+              <thead>
+                <tr>
+                  <th scope="col">Family</th>
+                  <th scope="col">Median FOM, first 10 checkpoints</th>
+                  <th scope="col">Median FOM, last 10 checkpoints</th>
+                  <th scope="col">Change</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr><th scope="row">grey</th><td>0.803788</td><td>0.832644</td><td>0.0288558</td></tr>
+                <tr><th scope="row">uniform</th><td>0.803805</td><td>0.832569</td><td>0.0287634</td></tr>
+                <tr><th scope="row">perlin</th><td>0.714465</td><td>0.757717</td><td>0.043252</td></tr>
+                <tr><th scope="row">smooth3</th><td>0.796998</td><td>0.828548</td><td>0.0315505</td></tr>
+                <tr><th scope="row">smooth8</th><td>0.774278</td><td>0.809042</td><td>0.0347641</td></tr>
+                <tr><th scope="row">multiscale</th><td>0.770122</td><td>0.816468</td><td>0.0463463</td></tr>
+              </tbody>
+            </table>
+          </div>
+          <p class="table-footnote">
+            Best-of-6 is −0.8177 dB; best-of-12 is −0.8128 dB, a 0.0049 dB
+            improvement. This pilot comparison is preliminary: the declared
+            Finding 2 result uses best-of-6 versus best-of-96.
+          </p>
+        </div>
       </section>
 
       <section class="checks" aria-labelledby="checks-title">
@@ -152,8 +237,8 @@
                   Direct optimisation at 2.5 µm from 96 starts: near-grey,
                   uniform random, Perlin, 3-pixel smooth, 8-pixel smooth and
                   multiscale noise, 16 seeds each. The 12 full-budget pilot
-                  runs get a separate convergence readout before the remaining
-                  84 are submitted. Each gets 3000 updates; final filtered
+                  runs and their convergence readout are complete; the
+                  remaining 84 have not been submitted. Each gets 3000 updates; final filtered
                   density is thresholded at 0.5 and simulated as binary. The
                   macrochecks compare cumulative best T after 6, 18, 36, 54
                   and 96 starts; the best-of-6 gap to best-of-96 decides
