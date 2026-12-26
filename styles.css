@@ -117,6 +117,18 @@ h2 {
 .macro-table td:nth-child(2), .macro-table td:nth-child(3) { white-space: nowrap; }
 .badge.failed { background: #f8e8e5; color: #963f33; }
 
+.pilot-results { margin-top: 38px; }
+.pilot-heading { margin: 0 0 16px; }
+.pilot-heading h3 { margin: 0 0 10px; font-family: Georgia, "Times New Roman", serif; font-size: 1.35rem; font-weight: 500; }
+.pilot-heading .body-copy { margin-bottom: 0; }
+.pilot-table { min-width: 760px; font-variant-numeric: tabular-nums; }
+.pilot-table caption { padding: 13px 16px; color: var(--muted); font-size: .82rem; text-align: left; }
+.pilot-table th, .pilot-table td { padding: 11px 13px; white-space: nowrap; }
+.pilot-table tbody th { width: auto; min-width: 120px; }
+.pilot-table tbody td { color: var(--ink); font-size: .86rem; }
+.convergence-heading { margin-top: 30px; }
+.convergence-table { min-width: 640px; }
+
 .spec-line {
   display: grid;
   grid-template-columns: 170px 1fr;
