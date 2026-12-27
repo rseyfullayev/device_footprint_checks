@@ -61,64 +61,6 @@
         </div>
       </section>
 
-      <section class="findings-status" aria-labelledby="findings-status-title">
-        <div class="section-heading">
-          <p class="eyebrow">Research questions · M01–M05</p>
-          <h2 id="findings-status-title">Findings being explored</h2>
-          <p class="body-copy">
-            This is the project-wide status at a glance. “Finished” means the
-            planned readout is complete; a finding can still fail its test.
-          </p>
-        </div>
-        <div class="table-wrap">
-          <table class="findings-table">
-            <thead>
-              <tr>
-                <th scope="col">Experiment</th>
-                <th scope="col">Finding from START_HERE</th>
-                <th scope="col">What we are checking</th>
-                <th scope="col">Status</th>
-              </tr>
-            </thead>
-            <tbody>
-              <tr>
-                <th scope="row">M01 · Direct-start headroom</th>
-                <td>Finding 2 · Direct optimisation leaves little room.</td>
-                <td>At 2.5 µm, is best-of-6 within 0.10 dB of best-of-96?</td>
-                <td><span class="badge complete">Finished</span><br />Finding 2: FAIL; 0/96 devices pass the device specification.</td>
-              </tr>
-              <tr>
-                <th scope="row">M02 · Crop and matched controls</th>
-                <td>Finding 1 · A cropped device loses to a direct one.</td>
-                <td>Compare crop and area-loss runs with equal-compute, same-size direct controls.</td>
-                <td><span class="badge in-progress">Ongoing</span><br />Saved artifacts audited and smoke complete; matched multi-start comparison remains.</td>
-              </tr>
-              <tr>
-                <th scope="row">M03 · Silicon fill vs active support</th>
-                <td>Finding 3 · Shrink paths fill up with silicon.</td>
-                <td>Track active support and binary silicon fill across crop paths and direct designs.</td>
-                <td><span class="badge in-progress">Ongoing</span><br />Saved final pair measured; path snapshots and trends remain.</td>
-              </tr>
-              <tr>
-                <th scope="row">M04 · Minimum-size pass band</th>
-                <td>Finding 5 · Smallest sizes found.</td>
-                <td>Measure spec-pass frequency at 3.1, 3.2, 3.3 and 3.4 µm.</td>
-                <td><span class="badge unfinished">Not started</span><br />Local smoke and pilot validator prepared; cluster campaign has not started.</td>
-              </tr>
-              <tr>
-                <th scope="row">M05 · Solver and readout audit</th>
-                <td>Code verification supporting the findings.</td>
-                <td>Replay stored results and check solver, adjoint gradients and readout paths.</td>
-                <td><span class="badge unfinished">Not started</span></td>
-              </tr>
-            </tbody>
-          </table>
-        </div>
-        <p class="table-footnote">
-          Finding 4 (size finder versus bisection) is explicitly deferred in
-          START_HERE.md; it is not one of the five current macroexperiments.
-        </p>
-      </section>
 
       <section class="experiment-map" aria-labelledby="experiment-map-title">
         <div class="section-heading">
@@ -200,7 +142,68 @@
         </div>
       </section>
 
-      <section class="m01-readout" aria-labelledby="m01-title">
+      <section class="findings-status" aria-labelledby="findings-status-title">
+        <div class="section-heading">
+          <p class="eyebrow">Research questions · M01–M05</p>
+          <h2 id="findings-status-title">Findings being explored</h2>
+          <p class="body-copy">
+            This is the project-wide status at a glance. “Finished” means the
+            planned readout is complete; a finding can still fail its test.
+          </p>
+        </div>
+        <div class="table-wrap">
+          <table class="findings-table">
+            <thead>
+              <tr>
+                <th scope="col">Experiment</th>
+                <th scope="col">Finding from START_HERE</th>
+                <th scope="col">What we are checking</th>
+                <th scope="col">Status</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <th scope="row">M01 · Direct-start headroom</th>
+                <td>Finding 2 · Direct optimisation leaves little room.</td>
+                <td>At 2.5 µm, is best-of-6 within 0.10 dB of best-of-96?</td>
+                <td><span class="badge complete">Finished</span><br />Finding 2: FAIL; 0/96 devices pass the device specification.</td>
+              </tr>
+              <tr>
+                <th scope="row">M02 · Crop and matched controls</th>
+                <td>Finding 1 · A cropped device loses to a direct one.</td>
+                <td>Compare crop and area-loss runs with equal-compute, same-size direct controls.</td>
+                <td><span class="badge in-progress">Ongoing</span><br />Saved artifacts audited and smoke complete; matched multi-start comparison remains.</td>
+              </tr>
+              <tr>
+                <th scope="row">M03 · Silicon fill vs active support</th>
+                <td>Finding 3 · Shrink paths fill up with silicon.</td>
+                <td>Track active support and binary silicon fill across crop paths and direct designs.</td>
+                <td><span class="badge in-progress">Ongoing</span><br />Saved final pair measured; path snapshots and trends remain.</td>
+              </tr>
+              <tr>
+                <th scope="row">M04 · Minimum-size pass band</th>
+                <td>Finding 5 · Smallest sizes found.</td>
+                <td>Measure spec-pass frequency at 3.1, 3.2, 3.3 and 3.4 µm.</td>
+                <td><span class="badge unfinished">Not started</span><br />Local smoke and pilot validator prepared; cluster campaign has not started.</td>
+              </tr>
+              <tr>
+                <th scope="row">M05 · Solver and readout audit</th>
+                <td>Code verification supporting the findings.</td>
+                <td>Replay stored results and check solver, adjoint gradients and readout paths.</td>
+                <td><span class="badge unfinished">Not started</span></td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+        <p class="table-footnote">
+          Finding 4 (size finder versus bisection) is explicitly deferred in
+          START_HERE.md; it is not one of the five current macroexperiments.
+        </p>
+      </section>
+
+      <details class="experiment-detail m01-detail" id="m01">
+        <summary><span>M01 · Direct-start headroom — Finding 2: FAIL</span><small>Best-of-6 misses the 0.10 dB threshold by 0.0065 dB</small></summary>
+        <div class="experiment-detail-body">
         <div class="section-heading">
           <p class="eyebrow">Macroexperiment 01 · 2.5 µm</p>
           <h2 id="m01-title">Direct optimisation leaves little room</h2>
@@ -220,6 +223,88 @@
           from the best-T comparison. The full 96-start vHPC campaign completed.
           None of the 96 binary devices met the placeholder device spec.
         </p>
+        <div class="pilot-results">
+          <div class="pilot-heading">
+            <p class="eyebrow">M01 · Full-budget pilot · 12 of 96 starts</p>
+            <h3>Pilot results</h3>
+            <p class="body-copy">
+              Every pilot used 3000 updates. Final T and XT are from a fresh
+              simulation after filtering and thresholding the saved design at
+              0.5. “Pass” here refers to the placeholder device specification
+              (T &gt; −0.2 dB and XT &lt; −20 dB), not the Finding 2 macrocheck.
+              None of the 12 devices met that placeholder specification.
+            </p>
+          </div>
+          <div class="table-wrap">
+            <table class="pilot-table">
+              <caption>Per-start final binary-device results and convergence endpoints</caption>
+              <thead>
+                <tr>
+                  <th scope="col">Family</th>
+                  <th scope="col">Seed</th>
+                  <th scope="col">Final T (dB)</th>
+                  <th scope="col">Final XT (dB)</th>
+                  <th scope="col">Spec pass</th>
+                  <th scope="col">FOM at update 49</th>
+                  <th scope="col">FOM at update 2999</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr><th scope="row">grey</th><td>0</td><td>−0.8926</td><td>−17.8651</td><td>No</td><td>0.557362</td><td>0.832550</td></tr>
+                <tr><th scope="row">grey</th><td>1</td><td>−0.8970</td><td>−16.9287</td><td>No</td><td>0.557521</td><td>0.833318</td></tr>
+                <tr><th scope="row">uniform</th><td>0</td><td>−0.8597</td><td>−17.7762</td><td>No</td><td>0.560548</td><td>0.834182</td></tr>
+                <tr><th scope="row">uniform</th><td>1</td><td>−0.9171</td><td>−18.1070</td><td>No</td><td>0.554697</td><td>0.831364</td></tr>
+                <tr><th scope="row">perlin</th><td>0</td><td>−1.1391</td><td>−17.8653</td><td>No</td><td>0.442047</td><td>0.784785</td></tr>
+                <tr><th scope="row">perlin</th><td>1</td><td>−1.2257</td><td>−15.5136</td><td>No</td><td>0.354384</td><td>0.738905</td></tr>
+                <tr><th scope="row">smooth3</th><td>0</td><td>−0.9141</td><td>−17.4990</td><td>No</td><td>0.485081</td><td>0.830620</td></tr>
+                <tr><th scope="row">smooth3</th><td>1</td><td>−0.7422</td><td>−16.9505</td><td>No</td><td>0.478618</td><td>0.827579</td></tr>
+                <tr><th scope="row">smooth8</th><td>0</td><td>−0.8340</td><td>−15.0186</td><td>No</td><td>0.510764</td><td>0.804641</td></tr>
+                <tr><th scope="row">smooth8</th><td>1</td><td>−0.9431</td><td>−16.3375</td><td>No</td><td>0.384648</td><td>0.814922</td></tr>
+                <tr><th scope="row">multiscale</th><td>0</td><td>−0.8177</td><td>−14.9728</td><td>No</td><td>0.426937</td><td>0.806644</td></tr>
+                <tr><th scope="row">multiscale</th><td>1</td><td>−0.8128</td><td>−17.9119</td><td>No</td><td>0.498427</td><td>0.826677</td></tr>
+              </tbody>
+            </table>
+          </div>
+
+          <div class="pilot-heading convergence-heading">
+            <h3>Convergence by initialization family</h3>
+            <p class="body-copy">
+              Median FOM across each family’s two pilot seeds, comparing the
+              first 10 recorded checkpoints with the last 10.
+            </p>
+          </div>
+          <div class="table-wrap">
+            <table class="pilot-table convergence-table">
+              <caption>Family-level median objective change across the pilot</caption>
+              <thead>
+                <tr>
+                  <th scope="col">Family</th>
+                  <th scope="col">Median FOM, first 10 checkpoints</th>
+                  <th scope="col">Median FOM, last 10 checkpoints</th>
+                  <th scope="col">Change</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr><th scope="row">grey</th><td>0.803788</td><td>0.832644</td><td>0.0288558</td></tr>
+                <tr><th scope="row">uniform</th><td>0.803805</td><td>0.832569</td><td>0.0287634</td></tr>
+                <tr><th scope="row">perlin</th><td>0.714465</td><td>0.757717</td><td>0.043252</td></tr>
+                <tr><th scope="row">smooth3</th><td>0.796998</td><td>0.828548</td><td>0.0315505</td></tr>
+                <tr><th scope="row">smooth8</th><td>0.774278</td><td>0.809042</td><td>0.0347641</td></tr>
+                <tr><th scope="row">multiscale</th><td>0.770122</td><td>0.816468</td><td>0.0463463</td></tr>
+              </tbody>
+            </table>
+          </div>
+          <p class="table-footnote">
+            Best-of-6 is −0.8177 dB; best-of-12 is −0.8128 dB, a 0.0049 dB
+            improvement. This pilot comparison is preliminary: the declared
+            Finding 2 result uses best-of-6 versus best-of-96.
+          </p>
+        </div>
+
+        <div class="pilot-heading main-run-heading">
+          <h3>Main run · 96 starts</h3>
+          <p class="body-copy">The remaining 84 starts complete the 96-start campaign. The main result below is compared with the pilot starts using the predeclared cumulative best-of-6, 18, 36, 54 and 96 checks.</p>
+        </div>
         <div class="table-wrap">
           <table class="macro-table">
             <thead>
@@ -261,7 +346,7 @@
           and will be reported separately if compute allows.
         </p>
 
-+        <div class="full-results">
+        <div class="full-results">
           <div class="pilot-heading">
             <p class="eyebrow">M01 · Complete campaign · 96 starts</p>
             <h3>Final device results</h3>
@@ -397,129 +482,82 @@
           </details>
         </div>
 
-        <div class="pilot-results">
-          <div class="pilot-heading">
-            <p class="eyebrow">M01 · Full-budget pilot · 12 of 96 starts</p>
-            <h3>Pilot results</h3>
-            <p class="body-copy">
-              Every pilot used 3000 updates. Final T and XT are from a fresh
-              simulation after filtering and thresholding the saved design at
-              0.5. “Pass” here refers to the placeholder device specification
-              (T &gt; −0.2 dB and XT &lt; −20 dB), not the Finding 2 macrocheck.
-              None of the 12 devices met that placeholder specification.
-            </p>
-          </div>
-          <div class="table-wrap">
-            <table class="pilot-table">
-              <caption>Per-start final binary-device results and convergence endpoints</caption>
-              <thead>
-                <tr>
-                  <th scope="col">Family</th>
-                  <th scope="col">Seed</th>
-                  <th scope="col">Final T (dB)</th>
-                  <th scope="col">Final XT (dB)</th>
-                  <th scope="col">Spec pass</th>
-                  <th scope="col">FOM at update 49</th>
-                  <th scope="col">FOM at update 2999</th>
-                </tr>
-              </thead>
-              <tbody>
-                <tr><th scope="row">grey</th><td>0</td><td>−0.8926</td><td>−17.8651</td><td>No</td><td>0.557362</td><td>0.832550</td></tr>
-                <tr><th scope="row">grey</th><td>1</td><td>−0.8970</td><td>−16.9287</td><td>No</td><td>0.557521</td><td>0.833318</td></tr>
-                <tr><th scope="row">uniform</th><td>0</td><td>−0.8597</td><td>−17.7762</td><td>No</td><td>0.560548</td><td>0.834182</td></tr>
-                <tr><th scope="row">uniform</th><td>1</td><td>−0.9171</td><td>−18.1070</td><td>No</td><td>0.554697</td><td>0.831364</td></tr>
-                <tr><th scope="row">perlin</th><td>0</td><td>−1.1391</td><td>−17.8653</td><td>No</td><td>0.442047</td><td>0.784785</td></tr>
-                <tr><th scope="row">perlin</th><td>1</td><td>−1.2257</td><td>−15.5136</td><td>No</td><td>0.354384</td><td>0.738905</td></tr>
-                <tr><th scope="row">smooth3</th><td>0</td><td>−0.9141</td><td>−17.4990</td><td>No</td><td>0.485081</td><td>0.830620</td></tr>
-                <tr><th scope="row">smooth3</th><td>1</td><td>−0.7422</td><td>−16.9505</td><td>No</td><td>0.478618</td><td>0.827579</td></tr>
-                <tr><th scope="row">smooth8</th><td>0</td><td>−0.8340</td><td>−15.0186</td><td>No</td><td>0.510764</td><td>0.804641</td></tr>
-                <tr><th scope="row">smooth8</th><td>1</td><td>−0.9431</td><td>−16.3375</td><td>No</td><td>0.384648</td><td>0.814922</td></tr>
-                <tr><th scope="row">multiscale</th><td>0</td><td>−0.8177</td><td>−14.9728</td><td>No</td><td>0.426937</td><td>0.806644</td></tr>
-                <tr><th scope="row">multiscale</th><td>1</td><td>−0.8128</td><td>−17.9119</td><td>No</td><td>0.498427</td><td>0.826677</td></tr>
-              </tbody>
-            </table>
-          </div>
 
-          <div class="pilot-heading convergence-heading">
-            <h3>Convergence by initialization family</h3>
-            <p class="body-copy">
-              Median FOM across each family’s two pilot seeds, comparing the
-              first 10 recorded checkpoints with the last 10.
-            </p>
-          </div>
+      </div>
+      </details>
+
+
+      <details class="experiment-detail" id="m02">
+        <summary><span>M02 · Crop and matched controls — Finding 1: not decided</span><small>Saved-artifact readout is exploratory; matched controls are still needed</small></summary>
+        <div class="experiment-detail-body">
+          <p class="claim"><strong>Finding 1 · A cropped device loses to a direct one.</strong> The current evidence does not decide this finding: same-area and equal-total-update direct controls have not run.</p>
+          <p class="body-copy">The table re-evaluates two saved student-model artifacts with the current Ceviche reader. The baseline and crop predate a change in the optical readout, so these current-reader values are not a matched comparison and do not establish a crop advantage or disadvantage.</p>
           <div class="table-wrap">
-            <table class="pilot-table convergence-table">
-              <caption>Family-level median objective change across the pilot</caption>
-              <thead>
-                <tr>
-                  <th scope="col">Family</th>
-                  <th scope="col">Median FOM, first 10 checkpoints</th>
-                  <th scope="col">Median FOM, last 10 checkpoints</th>
-                  <th scope="col">Change</th>
-                </tr>
-              </thead>
+            <table class="result-table">
+              <caption>Saved artifacts · current reader · 40 nm student model</caption>
+              <thead><tr><th scope="col">Saved design</th><th scope="col">Active support</th><th scope="col">Routing MSE</th><th scope="col">Desired power · 1310 nm</th><th scope="col">Desired power · 1550 nm</th></tr></thead>
               <tbody>
-                <tr><th scope="row">grey</th><td>0.803788</td><td>0.832644</td><td>0.0288558</td></tr>
-                <tr><th scope="row">uniform</th><td>0.803805</td><td>0.832569</td><td>0.0287634</td></tr>
-                <tr><th scope="row">perlin</th><td>0.714465</td><td>0.757717</td><td>0.043252</td></tr>
-                <tr><th scope="row">smooth3</th><td>0.796998</td><td>0.828548</td><td>0.0315505</td></tr>
-                <tr><th scope="row">smooth8</th><td>0.774278</td><td>0.809042</td><td>0.0347641</td></tr>
-                <tr><th scope="row">multiscale</th><td>0.770122</td><td>0.816468</td><td>0.0463463</td></tr>
+                <tr><th scope="row">Baseline</th><td>1.0000</td><td>0.33767</td><td>0.00566</td><td>0.01724</td></tr>
+                <tr><th scope="row">Trainable crop</th><td>0.9165</td><td>0.38285</td><td>0.00177</td><td>0.05452</td></tr>
               </tbody>
             </table>
           </div>
-          <p class="table-footnote">
-            Best-of-6 is −0.8177 dB; best-of-12 is −0.8128 dB, a 0.0049 dB
-            improvement. This pilot comparison is preliminary: the declared
-            Finding 2 result uses best-of-6 versus best-of-96.
-          </p>
+          <p class="table-footnote">The saved crop reproduces under its original 6 November code revision. Next: run the pinned revision with paired baseline, crop, equal-compute direct and same-area fixed-mask arms.</p>
         </div>
-      </section>
+      </details>
+
+      <details class="experiment-detail" id="m03">
+        <summary><span>M03 · Silicon fill vs active support — Finding 3: path trend not decided</span><small>Saved final pair measured; no per-step fill snapshots</small></summary>
+        <div class="experiment-detail-body">
+          <p class="claim"><strong>Finding 3 · Shrink paths fill up with silicon.</strong> The final pair shows the crop has lower overall silicon fill and lower active support than baseline. It does not show whether fill rose along the shrink path.</p>
+          <p class="body-copy">Binary material was reconstructed with the student Ceviche parameterization on the 176 × 176 design region. “Within active mask” is silicon fill among active pixels; eight crop silicon pixels lie outside the hard mask after blur/projection.</p>
+          <div class="table-wrap">
+            <table class="result-table">
+              <caption>Saved final density and mask readout · 40 nm student model</caption>
+              <thead><tr><th scope="col">Saved design</th><th scope="col">Active support</th><th scope="col">Overall silicon fill</th><th scope="col">Silicon within active mask</th><th scope="col">Silicon outside mask (pixels)</th></tr></thead>
+              <tbody>
+                <tr><th scope="row">Baseline</th><td>1.0000</td><td>0.5479</td><td>0.5479</td><td>0</td></tr>
+                <tr><th scope="row">Trainable crop</th><td>0.9165</td><td>0.3727</td><td>0.4064</td><td>8</td></tr>
+              </tbody>
+            </table>
+          </div>
+          <p class="table-footnote">The path result remains open until density and mask snapshots are recorded at declared update steps.</p>
+        </div>
+      </details>
+
+      <details class="experiment-detail" id="m04">
+        <summary><span>M04 · Minimum-size pass band — Finding 5: not tested</span><small>No full-size results collected</small></summary>
+        <div class="experiment-detail-body">
+          <p class="claim"><strong>Finding 5 · Smallest sizes found.</strong> The planned test checks direct optimization at 3.1, 3.2, 3.3 and 3.4 µm, with 24 starts per size. The cluster campaign has not started, so there is no pass-band result yet.</p>
+          <p class="body-copy">The device specification is T &gt; −0.2 dB and XT &lt; −20 dB; both must hold on the freshly simulated binary design. The readout will report each size’s pass count out of 24 and classify it as all-pass, some-pass or no-pass.</p>
+          <p class="status-line"><span class="badge unfinished">Not started</span> Local smoke and pilot validator are prepared.</p>
+        </div>
+      </details>
+
+      <details class="experiment-detail" id="m05">
+        <summary><span>M05 · Solver and readout audit — no result yet</span><small>Audit has not started</small></summary>
+        <div class="experiment-detail-body">
+          <p class="claim"><strong>Code verification supporting the findings.</strong> No audit result has been collected yet.</p>
+          <p class="body-copy">Planned checks: replay stored campaigns; run a waveguide and binary-device smoke; compare adjoint gradients with finite differences; check squeeze-map port behavior; and report each numerical difference against its tolerance. Code replay and independent physics validation will be reported separately.</p>
+          <p class="status-line"><span class="badge unfinished">Not started</span></p>
+        </div>
+      </details>
 
       <section class="change-log" aria-labelledby="change-log-title">
         <div class="section-heading">
           <p class="eyebrow">Timestamped notes</p>
-          <h2 id="change-log-title">Change log and check-ins</h2>
+          <h2 id="change-log-title">Experiment log</h2>
           <p class="body-copy">
-            Project changes and personal check-ins are recorded here in
-            Europe/Istanbul time. Personal notes are added when shared.
+            Experiment progress and results, recorded in Europe/Istanbul time.
           </p>
         </div>
         <ol class="timeline">
-          <li>
-            <time datetime="2026-12-27T12:00:24+03:00">27 Dec 2026 · 12:00:24 TRT</time>
-            <span class="log-kind">Project update</span>
-            <p>
-              Added a project-wide M01–M05 findings table directly after
-              “What is being checked.” It maps each experiment to the finding
-              or audit question in START_HERE.md and marks it Finished,
-              Ongoing or Not started. Clarified that M01 is finished even
-              though Finding 2 failed, and noted that Finding 4 is deferred.
-            </p>
-          </li>
-          <li>
+<li>
             <time datetime="2026-12-26T22:07:18+03:00">26 Dec 2026 · 22:07:18 TRT</time>
-            <span class="log-kind">Project update</span>
-            <p>
-              Grouped M01, M04 and M05 under the professor’s 25 nm Hz-FDFD
-              track, and M02 and M03 under the student’s 40 nm Ez-Ceviche track.
-              Specified the professor-model device rule as T &gt; −0.2 dB and
-              XT &lt; −20 dB, both required; the M01 pilot result is No for 0/12
-              starts. Added the complete 12-start M01 pilot table and family
-              convergence summary. Best-of-6 to best-of-12 improved by 0.0049
-              dB; Finding 2 remains pending the best-of-96 result.
-            </p>
+            <span class="log-kind">Experiment result</span>
+            <p>M01 pilot readout: all 12 devices failed the placeholder device specification. Best-of-6 was −0.8177 dB and best-of-12 was −0.8128 dB, a preliminary 0.0049 dB improvement. Finding 2 remained undecided pending the best-of-96 comparison.</p>
           </li>
-          <li>
-            <time datetime="2026-12-26T22:11:26+03:00">26 Dec 2026 · 22:11:26 TRT</time>
-            <span class="log-kind">Project update</span>
-            <p>
-              Simplified the page styling and shortened Current state. Updated
-              M01 to show the main 84 starts as submitted and running on vHPC;
-              the full best-of-96 readout remains pending.
-            </p>
-          </li>
-          <li>
+<li>
             <time datetime="2026-12-27T11:51:02+03:00">27 Dec 2026 · 11:51:02 TRT</time>
             <span class="log-kind">Project update</span>
             <p>
