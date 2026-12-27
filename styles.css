@@ -100,6 +100,21 @@ h3 { font-size: 1.08rem; font-weight: 620; letter-spacing: -.015em; line-height:
 .experiment-map-table tbody th { width: 21%; min-width: 185px; }
 .experiment-map-table td { min-width: 185px; color: #454d48; font-size: .9rem; }
 .experiment-map-table td:last-child { min-width: 220px; }
+.experiment-detail { border-bottom: 1px solid var(--line); }
+.experiment-detail > summary { position: relative; display: grid; gap: 3px; padding: 15px 8px 15px 25px; list-style: none; cursor: pointer; }
+.experiment-detail > summary::-webkit-details-marker { display: none; }
+.experiment-detail > summary::before { position: absolute; left: 5px; top: 16px; color: var(--accent); content: "▸"; }
+.experiment-detail[open] > summary::before { content: "▾"; }
+.experiment-detail > summary:hover { background: #f8f9f8; }
+.experiment-detail > summary span { font-weight: 650; }
+.experiment-detail > summary small { color: var(--muted); font-size: .84rem; }
+.experiment-detail-body { padding: 3px 8px 20px; }
+.experiment-detail-body .section-heading { padding-top: 12px; }
+.result-table { min-width: 760px; font-variant-numeric: tabular-nums; }
+.result-table caption { padding: 10px 13px; color: var(--muted); font-size: .84rem; text-align: left; }
+.result-table tbody th { min-width: 150px; }
+.main-run-heading { margin-top: 26px; }
+.status-line { margin: 14px 0 0; }
 
 .table-wrap { overflow-x: auto; border: 1px solid var(--line); background: var(--surface); }
 table { width: 100%; border-collapse: collapse; text-align: left; }
@@ -150,6 +165,7 @@ footer a:hover { text-decoration: underline; }
   .hero { padding: 38px 0 26px; }
   section { padding: 23px 0; }
   .track-heading { align-items: flex-start; flex-direction: column; gap: 4px; }
+  .experiment-detail-body { padding-right: 0; padding-left: 0; }
   .track-heading > p { text-align: left; }
   .spec-line { grid-template-columns: 1fr; gap: 4px; }
   .spec-line small { grid-column: 1; }
