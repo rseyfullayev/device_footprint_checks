@@ -28,8 +28,9 @@
         </div>
         <div class="note-card">
           <p>
-            M01’s main batch has finished on vHPC. The full best-of-96
-            validation and readout are next; the pilot spec pass was No (0/12).
+            M01’s 96-start run is complete. Best T: −0.7112 dB; median:
+            −0.8971 dB. Finding 2: FAIL (best-of-6 gap 0.1065 dB). Spec pass:
+            No (0/96).
           </p>
         </div>
       </section>
@@ -54,7 +55,7 @@
             M01 and M04. Both conditions must hold on the freshly simulated
             binary device. For M01, T is the weaker target-channel
             transmission and XT is the larger wrong-channel power
-            (crosstalk). M01 pilot spec pass: No (0 of 12). This device spec is
+            (crosstalk). M01 spec pass: No (0 of 96). This device spec is
             separate from Finding 2’s best-of-6 versus best-of-96 gap check.</small
           >
         </div>
@@ -89,7 +90,7 @@
                   <th scope="row">M01 · Direct-start headroom</th>
                   <td>2.5 µm square (100 × 100 pixels); 96 starts across six initialization families.</td>
                   <td>Is best-of-6 within 0.10 dB of best-of-96?</td>
-                  <td><span class="badge in-progress">Main batch complete</span><br />Final 96-run validation and readout pending.</td>
+                  <td><span class="badge failed">Finding 2: Fail</span><br />96 starts complete; 0/96 devices pass the device spec.</td>
                 </tr>
                 <tr>
                   <th scope="row">M04 · Minimum-size pass band</th>
@@ -146,23 +147,19 @@
           <h2 id="m01-title">Direct optimisation leaves little room</h2>
         </div>
         <p class="claim">
-          <strong>Finding 2 · <span id="m01-claim-result">Pending</span>:</strong>
+          <strong>Finding 2 · <span id="m01-claim-result">FAIL</span>:</strong>
           the best binarised device from the
           first six balanced, diverse starts is within 0.10 dB of the best found
-          across all 96 starts. This tests the six declared initialization
+          across all 96 starts. Result: best-of-6 is 0.1065 dB below best-of-96,
+          so this criterion fails. This tests the six declared initialization
           families; it does not establish a global optimum.
         </p>
         <p class="body-copy">
           Score each start by weaker-channel transmission from a fresh
           simulation of its final binary device. Crosstalk and the placeholder
           specification are logged beside the score, but do not exclude a run
-          from the best-T comparison. The local simulator and optimizer are
-          present in <code>fdfd.py</code> and <code>device.py</code>. The 12-run
-          full-budget pilot has completed on Valar. Its best-of-6 to best-of-12
-          improvement is 0.0049 dB, but the Finding 2 result remains pending
-          until the best-of-96 comparison. None of the 12 pilot devices met the
-            placeholder transmission/crosstalk specification. The pilot
-            tables below contain all 12 completed 3000-update starts.
+          from the best-T comparison. The full 96-start vHPC campaign completed.
+          None of the 96 binary devices met the placeholder device spec.
         </p>
         <div class="table-wrap">
           <table class="macro-table">
@@ -176,24 +173,24 @@
             </thead>
             <tbody id="m01-macrochecks-body">
               <tr>
-                <th scope="row">6</th><td>—</td><td>—</td>
-                <td><span class="badge unfinished">Pending</span></td>
+                <th scope="row">6</th><td>−0.8177</td><td>0.1065</td>
+                <td><span class="badge failed">Fail</span></td>
               </tr>
               <tr>
-                <th scope="row">18</th><td>—</td><td>—</td>
-                <td><span class="badge unfinished">Pending</span></td>
+                <th scope="row">18</th><td>−0.7422</td><td>0.0310</td>
+                <td><span class="badge complete">Pass</span></td>
               </tr>
               <tr>
-                <th scope="row">36</th><td>—</td><td>—</td>
-                <td><span class="badge unfinished">Pending</span></td>
+                <th scope="row">36</th><td>−0.7218</td><td>0.0106</td>
+                <td><span class="badge complete">Pass</span></td>
               </tr>
               <tr>
-                <th scope="row">54</th><td>—</td><td>—</td>
-                <td><span class="badge unfinished">Pending</span></td>
+                <th scope="row">54</th><td>−0.7218</td><td>0.0106</td>
+                <td><span class="badge complete">Pass</span></td>
               </tr>
               <tr>
-                <th scope="row">96 · reference</th><td>—</td><td>0.00</td>
-                <td><span class="badge unfinished">Pending data</span></td>
+                <th scope="row">96 · reference</th><td>−0.7112</td><td>0.0000</td>
+                <td><span class="badge complete">Pass (reference)</span></td>
               </tr>
             </tbody>
           </table>
@@ -204,6 +201,142 @@
           Starts are balanced across six families. The 2.0 µm run is optional
           and will be reported separately if compute allows.
         </p>
+
++        <div class="full-results">
+          <div class="pilot-heading">
+            <p class="eyebrow">M01 · Complete campaign · 96 starts</p>
+            <h3>Final device results</h3>
+            <p class="body-copy">
+              Best T was −0.7112 dB and median T was −0.8971 dB. No devices
+              passed both T &gt; −0.2 dB and XT &lt; −20 dB. Finding 2 fails:
+              the best-of-6 gap to best-of-96 is 0.1065 dB, above the 0.10 dB
+              threshold.
+            </p>
+          </div>
+          <div class="table-wrap">
+            <table class="pilot-table family-results">
+              <caption>Full-run transmission summary by initialization family; median 95% intervals use 10,000 bootstrap resamples.</caption>
+              <thead>
+                <tr><th scope="col">Family</th><th scope="col">Best T (dB)</th><th scope="col">Median T (dB)</th><th scope="col">Q1</th><th scope="col">Q3</th><th scope="col">Median bootstrap 95% interval (dB)</th></tr>
+              </thead>
+              <tbody>
+                <tr><th scope="row">grey</th><td>-0.8489</td><td>-0.8994</td><td>-0.9196</td><td>-0.8878</td><td>-0.9194 to -0.8889</td></tr>
+                <tr><th scope="row">uniform</th><td>-0.8597</td><td>-0.8908</td><td>-0.9201</td><td>-0.8832</td><td>-0.9171 to -0.8839</td></tr>
+                <tr><th scope="row">perlin</th><td>-0.7220</td><td>-0.9540</td><td>-1.1394</td><td>-0.8855</td><td>-1.1391 to -0.8819</td></tr>
+                <tr><th scope="row">smooth3</th><td>-0.7148</td><td>-0.8098</td><td>-0.9144</td><td>-0.7792</td><td>-0.9141 to -0.7739</td></tr>
+                <tr><th scope="row">smooth8</th><td>-0.7112</td><td>-0.9220</td><td>-1.0896</td><td>-0.8010</td><td>-1.0895 to -0.8089</td></tr>
+                <tr><th scope="row">multiscale</th><td>-0.7447</td><td>-0.8647</td><td>-1.0103</td><td>-0.8067</td><td>-1.0018 to -0.8128</td></tr>
+              </tbody>
+            </table>
+          </div>
+          <details class="full-start-details">
+            <summary>All 96 per-start results</summary>
+            <div class="table-wrap">
+              <table class="pilot-table full-start-table">
+                <caption>Final binary-device values after 3000 updates. Spec pass requires both T &gt; −0.2 dB and XT &lt; −20 dB.</caption>
+                <thead><tr><th scope="col">Family</th><th scope="col">Seed</th><th scope="col">Weaker transmission (dB)</th><th scope="col">Worst crosstalk (dB)</th><th scope="col">Spec pass</th></tr></thead>
+                <tbody>
+                <tr><th scope="row">grey</th><td>0</td><td>-0.8926</td><td>-17.8651</td><td>No</td></tr>
+                <tr><th scope="row">grey</th><td>1</td><td>-0.8970</td><td>-16.9287</td><td>No</td></tr>
+                <tr><th scope="row">grey</th><td>2</td><td>-0.9534</td><td>-17.7686</td><td>No</td></tr>
+                <tr><th scope="row">grey</th><td>3</td><td>-0.9244</td><td>-16.6504</td><td>No</td></tr>
+                <tr><th scope="row">grey</th><td>4</td><td>-0.9205</td><td>-16.7241</td><td>No</td></tr>
+                <tr><th scope="row">grey</th><td>5</td><td>-0.8696</td><td>-18.4312</td><td>No</td></tr>
+                <tr><th scope="row">grey</th><td>6</td><td>-0.9194</td><td>-17.2975</td><td>No</td></tr>
+                <tr><th scope="row">grey</th><td>7</td><td>-0.8807</td><td>-18.0124</td><td>No</td></tr>
+                <tr><th scope="row">grey</th><td>8</td><td>-0.9096</td><td>-17.5189</td><td>No</td></tr>
+                <tr><th scope="row">grey</th><td>9</td><td>-0.8607</td><td>-17.6444</td><td>No</td></tr>
+                <tr><th scope="row">grey</th><td>10</td><td>-0.9016</td><td>-17.6275</td><td>No</td></tr>
+                <tr><th scope="row">grey</th><td>11</td><td>-0.9200</td><td>-17.0486</td><td>No</td></tr>
+                <tr><th scope="row">grey</th><td>12</td><td>-0.8902</td><td>-17.4728</td><td>No</td></tr>
+                <tr><th scope="row">grey</th><td>13</td><td>-0.8973</td><td>-17.5044</td><td>No</td></tr>
+                <tr><th scope="row">grey</th><td>14</td><td>-0.9175</td><td>-18.1044</td><td>No</td></tr>
+                <tr><th scope="row">grey</th><td>15</td><td>-0.8489</td><td>-17.7794</td><td>No</td></tr>
+                <tr><th scope="row">uniform</th><td>0</td><td>-0.8597</td><td>-17.7762</td><td>No</td></tr>
+                <tr><th scope="row">uniform</th><td>1</td><td>-0.9171</td><td>-18.1070</td><td>No</td></tr>
+                <tr><th scope="row">uniform</th><td>2</td><td>-0.8928</td><td>-18.1331</td><td>No</td></tr>
+                <tr><th scope="row">uniform</th><td>3</td><td>-0.8715</td><td>-17.9521</td><td>No</td></tr>
+                <tr><th scope="row">uniform</th><td>4</td><td>-0.9118</td><td>-18.0681</td><td>No</td></tr>
+                <tr><th scope="row">uniform</th><td>5</td><td>-0.9598</td><td>-16.7175</td><td>No</td></tr>
+                <tr><th scope="row">uniform</th><td>6</td><td>-1.0015</td><td>-17.6669</td><td>No</td></tr>
+                <tr><th scope="row">uniform</th><td>7</td><td>-0.9300</td><td>-16.3033</td><td>No</td></tr>
+                <tr><th scope="row">uniform</th><td>8</td><td>-0.8865</td><td>-17.4273</td><td>No</td></tr>
+                <tr><th scope="row">uniform</th><td>9</td><td>-0.8888</td><td>-17.9034</td><td>No</td></tr>
+                <tr><th scope="row">uniform</th><td>10</td><td>-0.9289</td><td>-16.6763</td><td>No</td></tr>
+                <tr><th scope="row">uniform</th><td>11</td><td>-0.8839</td><td>-17.4753</td><td>No</td></tr>
+                <tr><th scope="row">uniform</th><td>12</td><td>-0.8849</td><td>-17.8914</td><td>No</td></tr>
+                <tr><th scope="row">uniform</th><td>13</td><td>-0.8692</td><td>-17.5338</td><td>No</td></tr>
+                <tr><th scope="row">uniform</th><td>14</td><td>-0.9092</td><td>-17.2458</td><td>No</td></tr>
+                <tr><th scope="row">uniform</th><td>15</td><td>-0.8812</td><td>-17.0655</td><td>No</td></tr>
+                <tr><th scope="row">perlin</th><td>0</td><td>-1.1391</td><td>-17.8653</td><td>No</td></tr>
+                <tr><th scope="row">perlin</th><td>1</td><td>-1.2257</td><td>-15.5136</td><td>No</td></tr>
+                <tr><th scope="row">perlin</th><td>2</td><td>-0.8995</td><td>-19.3143</td><td>No</td></tr>
+                <tr><th scope="row">perlin</th><td>3</td><td>-0.7685</td><td>-17.1981</td><td>No</td></tr>
+                <tr><th scope="row">perlin</th><td>4</td><td>-0.8964</td><td>-13.4688</td><td>No</td></tr>
+                <tr><th scope="row">perlin</th><td>5</td><td>-0.9902</td><td>-13.0036</td><td>No</td></tr>
+                <tr><th scope="row">perlin</th><td>6</td><td>-0.9819</td><td>-17.2713</td><td>No</td></tr>
+                <tr><th scope="row">perlin</th><td>7</td><td>-1.1992</td><td>-15.3103</td><td>No</td></tr>
+                <tr><th scope="row">perlin</th><td>8</td><td>-1.1532</td><td>-13.6759</td><td>No</td></tr>
+                <tr><th scope="row">perlin</th><td>9</td><td>-0.7220</td><td>-17.2647</td><td>No</td></tr>
+                <tr><th scope="row">perlin</th><td>10</td><td>-0.7250</td><td>-18.0039</td><td>No</td></tr>
+                <tr><th scope="row">perlin</th><td>11</td><td>-0.9261</td><td>-12.8447</td><td>No</td></tr>
+                <tr><th scope="row">perlin</th><td>12</td><td>-1.1402</td><td>-14.2644</td><td>No</td></tr>
+                <tr><th scope="row">perlin</th><td>13</td><td>-1.0633</td><td>-16.3046</td><td>No</td></tr>
+                <tr><th scope="row">perlin</th><td>14</td><td>-0.9111</td><td>-14.4541</td><td>No</td></tr>
+                <tr><th scope="row">perlin</th><td>15</td><td>-0.8527</td><td>-18.7937</td><td>No</td></tr>
+                <tr><th scope="row">smooth3</th><td>0</td><td>-0.9141</td><td>-17.4990</td><td>No</td></tr>
+                <tr><th scope="row">smooth3</th><td>1</td><td>-0.7422</td><td>-16.9505</td><td>No</td></tr>
+                <tr><th scope="row">smooth3</th><td>2</td><td>-1.0682</td><td>-16.4509</td><td>No</td></tr>
+                <tr><th scope="row">smooth3</th><td>3</td><td>-0.8297</td><td>-13.3459</td><td>No</td></tr>
+                <tr><th scope="row">smooth3</th><td>4</td><td>-0.8512</td><td>-16.8933</td><td>No</td></tr>
+                <tr><th scope="row">smooth3</th><td>5</td><td>-0.8912</td><td>-16.7114</td><td>No</td></tr>
+                <tr><th scope="row">smooth3</th><td>6</td><td>-0.7592</td><td>-19.1475</td><td>No</td></tr>
+                <tr><th scope="row">smooth3</th><td>7</td><td>-0.7900</td><td>-16.6709</td><td>No</td></tr>
+                <tr><th scope="row">smooth3</th><td>8</td><td>-0.9153</td><td>-18.1781</td><td>No</td></tr>
+                <tr><th scope="row">smooth3</th><td>9</td><td>-0.9361</td><td>-13.3617</td><td>No</td></tr>
+                <tr><th scope="row">smooth3</th><td>10</td><td>-0.7148</td><td>-20.1841</td><td>No</td></tr>
+                <tr><th scope="row">smooth3</th><td>11</td><td>-0.7862</td><td>-18.6265</td><td>No</td></tr>
+                <tr><th scope="row">smooth3</th><td>12</td><td>-0.7859</td><td>-17.5120</td><td>No</td></tr>
+                <tr><th scope="row">smooth3</th><td>13</td><td>-0.7170</td><td>-19.7601</td><td>No</td></tr>
+                <tr><th scope="row">smooth3</th><td>14</td><td>-0.7886</td><td>-16.6468</td><td>No</td></tr>
+                <tr><th scope="row">smooth3</th><td>15</td><td>-0.9367</td><td>-18.8332</td><td>No</td></tr>
+                <tr><th scope="row">smooth8</th><td>0</td><td>-0.8340</td><td>-15.0186</td><td>No</td></tr>
+                <tr><th scope="row">smooth8</th><td>1</td><td>-0.9431</td><td>-16.3375</td><td>No</td></tr>
+                <tr><th scope="row">smooth8</th><td>2</td><td>-1.0941</td><td>-15.1028</td><td>No</td></tr>
+                <tr><th scope="row">smooth8</th><td>3</td><td>-1.0064</td><td>-16.2954</td><td>No</td></tr>
+                <tr><th scope="row">smooth8</th><td>4</td><td>-0.7218</td><td>-17.2094</td><td>No</td></tr>
+                <tr><th scope="row">smooth8</th><td>5</td><td>-0.7770</td><td>-18.0341</td><td>No</td></tr>
+                <tr><th scope="row">smooth8</th><td>6</td><td>-1.0895</td><td>-13.8709</td><td>No</td></tr>
+                <tr><th scope="row">smooth8</th><td>7</td><td>-0.8089</td><td>-17.7850</td><td>No</td></tr>
+                <tr><th scope="row">smooth8</th><td>8</td><td>-0.7666</td><td>-18.1600</td><td>No</td></tr>
+                <tr><th scope="row">smooth8</th><td>9</td><td>-0.7112</td><td>-17.7879</td><td>No</td></tr>
+                <tr><th scope="row">smooth8</th><td>10</td><td>-1.0682</td><td>-14.9631</td><td>No</td></tr>
+                <tr><th scope="row">smooth8</th><td>11</td><td>-1.0922</td><td>-14.3848</td><td>No</td></tr>
+                <tr><th scope="row">smooth8</th><td>12</td><td>-0.9009</td><td>-15.6384</td><td>No</td></tr>
+                <tr><th scope="row">smooth8</th><td>13</td><td>-1.1570</td><td>-15.5525</td><td>No</td></tr>
+                <tr><th scope="row">smooth8</th><td>14</td><td>-0.8650</td><td>-18.5153</td><td>No</td></tr>
+                <tr><th scope="row">smooth8</th><td>15</td><td>-1.0899</td><td>-17.2235</td><td>No</td></tr>
+                <tr><th scope="row">multiscale</th><td>0</td><td>-0.8177</td><td>-14.9728</td><td>No</td></tr>
+                <tr><th scope="row">multiscale</th><td>1</td><td>-0.8128</td><td>-17.9119</td><td>No</td></tr>
+                <tr><th scope="row">multiscale</th><td>2</td><td>-0.8790</td><td>-14.1239</td><td>No</td></tr>
+                <tr><th scope="row">multiscale</th><td>3</td><td>-0.8504</td><td>-16.6562</td><td>No</td></tr>
+                <tr><th scope="row">multiscale</th><td>4</td><td>-1.0358</td><td>-16.4952</td><td>No</td></tr>
+                <tr><th scope="row">multiscale</th><td>5</td><td>-1.3440</td><td>-13.2402</td><td>No</td></tr>
+                <tr><th scope="row">multiscale</th><td>6</td><td>-0.7488</td><td>-17.7448</td><td>No</td></tr>
+                <tr><th scope="row">multiscale</th><td>7</td><td>-1.0432</td><td>-13.1525</td><td>No</td></tr>
+                <tr><th scope="row">multiscale</th><td>8</td><td>-1.0018</td><td>-16.5411</td><td>No</td></tr>
+                <tr><th scope="row">multiscale</th><td>9</td><td>-0.9556</td><td>-15.9791</td><td>No</td></tr>
+                <tr><th scope="row">multiscale</th><td>10</td><td>-0.7493</td><td>-16.6589</td><td>No</td></tr>
+                <tr><th scope="row">multiscale</th><td>11</td><td>-1.0421</td><td>-14.2842</td><td>No</td></tr>
+                <tr><th scope="row">multiscale</th><td>12</td><td>-0.7447</td><td>-18.2518</td><td>No</td></tr>
+                <tr><th scope="row">multiscale</th><td>13</td><td>-0.7887</td><td>-18.8484</td><td>No</td></tr>
+                <tr><th scope="row">multiscale</th><td>14</td><td>-0.9057</td><td>-17.9674</td><td>No</td></tr>
+                <tr><th scope="row">multiscale</th><td>15</td><td>-0.8302</td><td>-14.5372</td><td>No</td></tr>
+                </tbody>
+              </table>
+            </div>
+          </details>
+        </div>
 
         <div class="pilot-results">
           <div class="pilot-heading">
@@ -322,6 +455,17 @@
             <p>
               Recorded that the M01 main batch finished on vHPC. The full
               best-of-96 validation and result readout remain next.
+            </p>
+          </li>
+          <li>
+            <time datetime="2026-12-27T11:55:39+03:00">27 Dec 2026 · 11:55:39 TRT</time>
+            <span class="log-kind">Experiment result</span>
+            <p>
+              Added the complete M01 96-start readout. Best T is −0.7112 dB,
+              median T is −0.8971 dB, and 0/96 devices pass the spec. Finding 2
+              is FAIL: the best-of-6 gap is 0.1065 dB, above the 0.10 dB limit.
+              Added all five cumulative macrochecks, family summaries and the
+              expandable per-start table.
             </p>
           </li>
         </ol>
