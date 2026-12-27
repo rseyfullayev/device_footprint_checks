@@ -93,6 +93,10 @@ h3 { font-size: 1.08rem; font-weight: 620; letter-spacing: -.015em; line-height:
 .track-heading h3 { margin: 0; }
 .track-heading > p { max-width: 340px; margin: 0; color: var(--muted); font-size: .88rem; text-align: right; }
 .experiment-map-table { min-width: 900px; }
+.findings-table { min-width: 860px; }
+.findings-table tbody th { width: 21%; min-width: 180px; }
+.findings-table td { min-width: 190px; color: #454d48; font-size: .9rem; }
+.findings-table td:last-child { min-width: 235px; }
 .experiment-map-table tbody th { width: 21%; min-width: 185px; }
 .experiment-map-table td { min-width: 185px; color: #454d48; font-size: .9rem; }
 .experiment-map-table td:last-child { min-width: 220px; }
