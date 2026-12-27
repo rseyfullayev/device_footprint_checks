@@ -111,9 +111,15 @@ tbody td:last-child { color: #4e5751; font-size: .88rem; line-height: 1.5; }
 .badge.unfinished { color: var(--muted); }
 .badge.in-progress { color: var(--warning); }
 .badge.complete { color: var(--accent); }
+.badge.failed { color: #a23832; }
 .table-footnote { margin: 11px 0 0; color: var(--muted); font-size: .84rem; }
 
 .pilot-results { margin-top: 28px; }
+.full-results { margin-top: 28px; }
+.family-results { min-width: 820px; }
+.full-start-details { margin-top: 14px; }
+.full-start-details summary { padding: 10px 0; color: var(--accent); cursor: pointer; font-weight: 650; }
+.full-start-table { min-width: 700px; }
 .pilot-heading { margin: 0 0 12px; }
 .pilot-heading h3 { margin: 0 0 6px; }
 .pilot-heading .body-copy { margin-bottom: 0; }
