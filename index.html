@@ -61,6 +61,65 @@
         </div>
       </section>
 
+      <section class="findings-status" aria-labelledby="findings-status-title">
+        <div class="section-heading">
+          <p class="eyebrow">Research questions · M01–M05</p>
+          <h2 id="findings-status-title">Findings being explored</h2>
+          <p class="body-copy">
+            This is the project-wide status at a glance. “Finished” means the
+            planned readout is complete; a finding can still fail its test.
+          </p>
+        </div>
+        <div class="table-wrap">
+          <table class="findings-table">
+            <thead>
+              <tr>
+                <th scope="col">Experiment</th>
+                <th scope="col">Finding from START_HERE</th>
+                <th scope="col">What we are checking</th>
+                <th scope="col">Status</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <th scope="row">M01 · Direct-start headroom</th>
+                <td>Finding 2 · Direct optimisation leaves little room.</td>
+                <td>At 2.5 µm, is best-of-6 within 0.10 dB of best-of-96?</td>
+                <td><span class="badge complete">Finished</span><br />Finding 2: FAIL; 0/96 devices pass the device specification.</td>
+              </tr>
+              <tr>
+                <th scope="row">M02 · Crop and matched controls</th>
+                <td>Finding 1 · A cropped device loses to a direct one.</td>
+                <td>Compare crop and area-loss runs with equal-compute, same-size direct controls.</td>
+                <td><span class="badge in-progress">Ongoing</span><br />Saved artifacts audited and smoke complete; matched multi-start comparison remains.</td>
+              </tr>
+              <tr>
+                <th scope="row">M03 · Silicon fill vs active support</th>
+                <td>Finding 3 · Shrink paths fill up with silicon.</td>
+                <td>Track active support and binary silicon fill across crop paths and direct designs.</td>
+                <td><span class="badge in-progress">Ongoing</span><br />Saved final pair measured; path snapshots and trends remain.</td>
+              </tr>
+              <tr>
+                <th scope="row">M04 · Minimum-size pass band</th>
+                <td>Finding 5 · Smallest sizes found.</td>
+                <td>Measure spec-pass frequency at 3.1, 3.2, 3.3 and 3.4 µm.</td>
+                <td><span class="badge unfinished">Not started</span><br />Local smoke and pilot validator prepared; cluster campaign has not started.</td>
+              </tr>
+              <tr>
+                <th scope="row">M05 · Solver and readout audit</th>
+                <td>Code verification supporting the findings.</td>
+                <td>Replay stored results and check solver, adjoint gradients and readout paths.</td>
+                <td><span class="badge unfinished">Not started</span></td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+        <p class="table-footnote">
+          Finding 4 (size finder versus bisection) is explicitly deferred in
+          START_HERE.md; it is not one of the five current macroexperiments.
+        </p>
+      </section>
+
       <section class="experiment-map" aria-labelledby="experiment-map-title">
         <div class="section-heading">
           <p class="eyebrow">Five macroexperiments · two model tracks</p>
@@ -427,6 +486,17 @@
           </p>
         </div>
         <ol class="timeline">
+          <li>
+            <time datetime="2026-12-27T12:00:24+03:00">27 Dec 2026 · 12:00:24 TRT</time>
+            <span class="log-kind">Project update</span>
+            <p>
+              Added a project-wide M01–M05 findings table directly after
+              “What is being checked.” It maps each experiment to the finding
+              or audit question in START_HERE.md and marks it Finished,
+              Ongoing or Not started. Clarified that M01 is finished even
+              though Finding 2 failed, and noted that Finding 4 is deferred.
+            </p>
+          </li>
           <li>
             <time datetime="2026-12-26T22:07:18+03:00">26 Dec 2026 · 22:07:18 TRT</time>
             <span class="log-kind">Project update</span>
