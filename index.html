@@ -15,220 +15,23 @@
       <header class="hero">
         <p class="eyebrow">Research verification · 2D FDFD</p>
         <h1>Device footprint checks</h1>
-        <p class="intro">
-          Five macroexperiments translating the professor’s findings into
-          direct-run comparisons, saved-data readouts, and solver checks.
-        </p>
+        <p class="intro">Can shrinking a design beat direct optimisation at the same size and compute budget?</p>
       </header>
 
-      <section class="updates" aria-labelledby="updates-title">
-        <div class="section-heading">
-          <p class="eyebrow">Project notes</p>
-          <h2 id="updates-title">Current state</h2>
-        </div>
-        <div class="note-card">
-          <p>
-            M01’s 96-start run is complete. Best T: −0.7112 dB; median:
-            −0.8971 dB. Finding 2 supported at 2.5 µm (0.0420 dB gain from 3 to 6 starts). Extended check: FAIL (best-of-6 gap 0.1065 dB). Spec pass:
-            No (0/96). M04’s 24-run minimum-size verification batch is running
-            on Valar; its pass-band readout is pending.
-          </p>
-        </div>
+      <section>
+        <h2>Latest results</h2>
+        <p class="claim"><strong>M01 supports Finding 2.</strong> Going from 3 to 6 starts improved transmission by just 0.0420 dB.</p>
       </section>
 
-      <section class="overview" aria-labelledby="overview-title">
-        <div class="section-heading">
-          <p class="eyebrow">Purpose</p>
-          <h2 id="overview-title">What is being checked</h2>
-        </div>
-        <p class="body-copy">
-          The central question is whether a cropped or shrinking design can
-          outperform direct optimisation at the same final footprint and
-          comparable compute. M01 and M04 use the professor’s 25 nm, two-channel
-          FDFD setup. M02 and M03 follow the student’s separate 40 nm Ceviche
-          model, so their absolute values are read only within that model.
-        </p>
-        <div class="spec-line">
-          <span>Professor-model device specification</span
-          ><strong>Pass only if T &gt; −0.2 dB AND XT &lt; −20 dB</strong
-          ><small
-            >Placeholder spec used for the professor-model demultiplexer runs
-            M01 and M04. Both conditions must hold on the freshly simulated
-            binary device. For M01, T is the weaker target-channel
-            transmission and XT is the larger wrong-channel power
-            (crosstalk). M01 spec pass: No (0 of 96). This device spec is
-            separate from the extended best-of-6 versus best-of-96 gap check.</small
-          >
-        </div>
-      </section>
-
-
-      <section class="experiment-map" aria-labelledby="experiment-map-title">
-        <div class="section-heading">
-          <p class="eyebrow">Five macroexperiments · two model tracks</p>
-          <h2 id="experiment-map-title">Where each experiment fits</h2>
-          <p class="body-copy">
-            M01, M04 and M05 use the professor’s 25 nm Hz-FDFD code. M02 and
-            M03 use the student’s separate 40 nm Ez-Ceviche model. Absolute
-            optical metrics are not compared across these model tracks.
-          </p>
-        </div>
-
-        <div class="experiment-track">
-          <div class="track-heading">
-            <div>
-              <p class="eyebrow">Track A · Professor model</p>
-              <h3>25 nm 2D Hz-FDFD · two-channel demultiplexer</h3>
-            </div>
-            <p>1530 nm → lower output · 1570 nm → upper output</p>
-          </div>
-          <div class="table-wrap">
-            <table class="experiment-map-table">
-              <thead>
-                <tr><th scope="col">Experiment</th><th scope="col">Footprint / data</th><th scope="col">Question</th><th scope="col">Current state</th></tr>
-              </thead>
-              <tbody>
-                <tr>
-                  <th scope="row">M01 · Direct-start headroom</th>
-                  <td>2.5 µm square (100 × 100 pixels); 96 starts across six initialization families.</td>
-                  <td>How much does the best transmission improve from three starts to six?</td>
-                  <td><span class="badge complete">3 to 6 starts · Pass (+0.0420 dB)</span><br /><span class="badge failed">6 to 96 starts · Fail</span><br />96 starts complete; 0/96 devices pass the device spec.</td>
-                </tr>
-                <tr>
-                  <th scope="row">M04 · Minimum-size pass band</th>
-                  <td>3.1, 3.2, 3.3 and 3.4 µm squares; 24 starts per size.</td>
-                  <td>How does spec-pass frequency change across these footprints?</td>
-                  <td><span class="badge unfinished">Cluster campaign not started</span><br />Local smoke and pilot validator are ready.</td>
-                </tr>
-                <tr>
-                  <th scope="row">M05 · Solver and readout audit</th>
-                  <td>Professor solver, stored binary devices and a documented 2.0 µm line.</td>
-                  <td>Can stored results be replayed, and do solver and adjoint checks meet their tolerances?</td>
-                  <td><span class="badge unfinished">Not started</span></td>
-                </tr>
-              </tbody>
-            </table>
-          </div>
-        </div>
-
-        <div class="experiment-track">
-          <div class="track-heading">
-            <div>
-              <p class="eyebrow">Track B · Student model</p>
-              <h3>40 nm 2D Ez-Ceviche · crop and material analysis</h3>
-            </div>
-            <p>1310 and 1550 nm · 220 × 220 simulation cells · 176 × 176 design cells</p>
-          </div>
-          <div class="table-wrap">
-            <table class="experiment-map-table">
-              <thead>
-                <tr><th scope="col">Experiment</th><th scope="col">Footprint / data</th><th scope="col">Question</th><th scope="col">Current state</th></tr>
-              </thead>
-              <tbody>
-                <tr>
-                  <th scope="row">M02 · Crop and matched controls</th>
-                  <td>Saved baseline and trainable crop on the same 176 × 176 design grid, plus equal-compute direct and same-area fixed-mask controls.</td>
-                  <td>Does the crop improve routing against matched direct controls under one pinned metric definition?</td>
-                  <td><span class="badge in-progress">Artifacts audited; smoke complete</span><br />Matched multi-start comparison remains unfinished.</td>
-                </tr>
-                <tr>
-                  <th scope="row">M03 · Silicon fill vs active support</th>
-                  <td>Saved baseline/crop density and mask arrays in the student design region.</td>
-                  <td>How do active support, total silicon fill and within-mask fill differ and evolve?</td>
-                  <td><span class="badge in-progress">Saved final pair measured</span><br />Path snapshots and fill trends remain unfinished.</td>
-                </tr>
-              </tbody>
-            </table>
-          </div>
-        </div>
-      </section>
-
-      <section class="findings-status" aria-labelledby="findings-status-title">
-        <div class="section-heading">
-          <p class="eyebrow">Research questions · M01–M05</p>
-          <h2 id="findings-status-title">Findings being explored</h2>
-          <p class="body-copy">
-            This is the project-wide status at a glance. “Finished” means the
-            planned readout is complete; a finding can still fail its test.
-          </p>
-        </div>
-        <div class="table-wrap">
-          <table class="findings-table">
-            <thead>
-              <tr>
-                <th scope="col">Experiment</th>
-                <th scope="col">Finding from START_HERE</th>
-                <th scope="col">What we are checking</th>
-                <th scope="col">Status</th>
-              </tr>
-            </thead>
-            <tbody>
-              <tr>
-                <th scope="row">M01 · Direct-start headroom</th>
-                <td>Finding 2 · Direct optimisation leaves little room.</td>
-                <td>At 2.5 µm, does the best transmission improve by about 0.1 dB or less from three starts to six?</td>
-                <td><span class="badge complete">Finished</span><br />Finding 2 supported at 2.5 µm (0.0420 dB gain from 3 to 6 starts). Extended check: FAIL; 0/96 devices pass the device specification.</td>
-              </tr>
-              <tr>
-                <th scope="row">M02 · Crop and matched controls</th>
-                <td>Finding 1 · A cropped device loses to a direct one.</td>
-                <td>Compare crop and area-loss runs with equal-compute, same-size direct controls.</td>
-                <td><span class="badge in-progress">Ongoing</span><br />Saved artifacts audited and smoke complete; matched multi-start comparison remains.</td>
-              </tr>
-              <tr>
-                <th scope="row">M03 · Silicon fill vs active support</th>
-                <td>Finding 3 · Shrink paths fill up with silicon.</td>
-                <td>Track active support and binary silicon fill across crop paths and direct designs.</td>
-                <td><span class="badge in-progress">Ongoing</span><br />Saved final pair measured; path snapshots and trends remain.</td>
-              </tr>
-              <tr>
-                <th scope="row">M04 · Minimum-size pass band</th>
-                <td>Finding 5 · Smallest sizes found.</td>
-                <td>Measure spec-pass frequency at 3.1, 3.2, 3.3 and 3.4 µm.</td>
-                <td><span class="badge in-progress">Running</span><br />M04 batch is running on Valar; pass-band readout pending.</td>
-              </tr>
-              <tr>
-                <th scope="row">M05 · Solver and readout audit</th>
-                <td>Code verification supporting the findings.</td>
-                <td>Replay stored results and check solver, adjoint gradients and readout paths.</td>
-                <td><span class="badge unfinished">Not started</span></td>
-              </tr>
-            </tbody>
-          </table>
-        </div>
-        <p class="table-footnote">
-          Finding 4 (size finder versus bisection) is explicitly deferred in
-          START_HERE.md; it is not one of the five current macroexperiments.
-        </p>
-      </section>
-
+      <h2 class="list-title">Experiments</h2>
       <details class="experiment-detail m01-detail" id="m01">
-        <summary><span>M01 · Direct-start headroom — Finding 2 supported at 2.5 µm</span><small>3 to 6 starts gained 0.0420 dB. The extended 6-to-96 check missed by 0.0065 dB.</small></summary>
+        <summary><span>M01 · Direct optimisation at 2.5 µm</span><small>Complete · 96 starts · Extended check missed by 0.0065 dB</small></summary>
         <div class="experiment-detail-body">
-        <div class="section-heading">
-          <p class="eyebrow">Macroexperiment 01 · 2.5 µm</p>
-          <h2 id="m01-title">Direct optimisation leaves little room</h2>
-        </div>
-        <p class="claim">
-          <strong>Finding 2 supported at 2.5 µm.</strong>
-          The verification guide asks whether moving from three to six diverse starts
-          improves the best transmission by about 0.1 dB or less. In the planned
-          family order, the best rose from −0.8597 dB (uniform) to −0.8177 dB
-          (multiscale), a gain of only 0.0420 dB.
-        </p>
-        <p class="claim">
-          <strong>Extended M01 check · <span id="m01-claim-result">FAIL</span></strong>
-          The M01 plan set a separate limit of 0.10 dB for the gain from six
-          to 96 starts. The best transmission rose from −0.8177 to −0.7112 dB,
-          a gain of 0.1065 dB. This exceeds the limit by 0.0065 dB.
-        </p>
-        <p class="body-copy">
-          Score each start by weaker-channel transmission from a fresh
-          simulation of its final binary device. Crosstalk and the placeholder
-          specification are logged beside the score, but do not exclude a run
-          from the best-T comparison. The full 96-start vHPC campaign completed.
-          None of the 96 binary devices met the placeholder device spec.
-        </p>
+          <p class="claim"><strong>Finding 2 supported.</strong> At 2.5 µm, the best transmission rose from −0.8597 to −0.8177 dB. The 0.0420 dB gain met the PI’s approximate 0.1 dB limit.</p>
+          <p><strong>Extended check failed.</strong> From 6 to 96 starts, the gain was 0.1065 dB, exceeding the 0.10 dB limit by 0.0065 dB.</p>
+          <p>Best T was −0.7112 dB and median T was −0.8971 dB. None of the 96 devices met both device limits.</p>
+        <details class="full-start-details">
+          <summary>Pilot and convergence data</summary>
         <div class="pilot-results">
           <div class="pilot-heading">
             <p class="eyebrow">M01 · Full-budget pilot · 12 of 96 starts</p>
@@ -271,7 +74,6 @@
               </tbody>
             </table>
           </div>
-
           <div class="pilot-heading convergence-heading">
             <h3>Convergence by initialization family</h3>
             <p class="body-copy">
@@ -300,17 +102,9 @@
               </tbody>
             </table>
           </div>
-          <p class="table-footnote">
-            Best-of-6 is −0.8177 dB; best-of-12 is −0.8128 dB, a 0.0049 dB
-            improvement. This pilot comparison is preliminary: the declared
-            extended check uses best-of-6 versus best-of-96.
-          </p>
         </div>
-
-        <div class="pilot-heading main-run-heading">
-          <h3>Main run · 96 starts</h3>
-          <p class="body-copy">The remaining 84 starts complete the 96-start campaign. The main result below is compared with the pilot starts using the predeclared cumulative best-of-6, 18, 36, 54 and 96 checks.</p>
-        </div>
+        </details>
+        <h3>Best transmission by run count</h3>
         <div class="table-wrap">
           <table class="macro-table">
             <thead>
@@ -345,24 +139,8 @@
             </tbody>
           </table>
         </div>
-        <p class="table-footnote">
-          For 6, 18, 36 and 54 starts, Pass means the gap is ≤ 0.10 dB; Fail
-          means it is &gt; 0.10 dB. The extended check is decided by the best-of-6 row.
-          Starts are balanced across six families. The 2.0 µm run is optional
-          and will be reported separately if compute allows.
-        </p>
-
         <div class="full-results">
-          <div class="pilot-heading">
-            <p class="eyebrow">M01 · Complete campaign · 96 starts</p>
-            <h3>Final device results</h3>
-            <p class="body-copy">
-              Best T was −0.7112 dB and median T was −0.8971 dB. No devices
-              passed both T &gt; −0.2 dB and XT &lt; −20 dB. The extended check fails:
-              the best-of-6 gap to best-of-96 is 0.1065 dB, above the 0.10 dB
-              threshold.
-            </p>
-          </div>
+          <h3>Results by starting pattern</h3>
           <div class="table-wrap">
             <table class="pilot-table family-results">
               <caption>Full-run transmission summary by initialization family; median 95% intervals use 10,000 bootstrap resamples.</caption>
@@ -380,20 +158,7 @@
             </table>
           </div>
           <h3>How typical were the first six starts?</h3>
-          <p class="body-copy">
-            Grouping the 96 starts by seed gives 16 non-overlapping groups,
-            each with one start per family. Against the same −0.7112 dB reference,
-            13 of 16 groups finished within 0.10 dB. The median gap was 0.0564 dB.
-            Only seeds 0, 2 and 15 missed, with gaps of 0.1065, 0.1678 and 0.1190 dB.
-            The extended check used seed 0 and still fails.
-          </p>
-          <p class="body-copy">
-            Across all 16,777,216 ways to choose one start per family, 79.1%
-            passed. Choosing three per family (18 starts) raised that share to
-            99.4%. These selections reuse the same 96 results, including the
-            reference winner. They describe this campaign and cannot establish
-            how often a new campaign would pass.
-          </p>
+          <p>13 of 16 seed groups met the extended limit. The median gap was 0.0564 dB. Across all balanced selections, 79.1% passed with six starts and 99.4% with 18. These selections reuse the same 96 runs.</p>
           <details class="full-start-details">
             <summary>All 96 per-start results</summary>
             <div class="table-wrap">
@@ -502,17 +267,12 @@
             </div>
           </details>
         </div>
-
-
       </div>
       </details>
-
-
       <details class="experiment-detail" id="m02">
-        <summary><span>M02 · Crop and matched controls — Finding 1: not decided</span><small>Saved-artifact readout is exploratory; matched controls are still needed</small></summary>
+        <summary><span>M02 · Cropping vs direct optimisation</span><small>Open · Matched controls pending</small></summary>
         <div class="experiment-detail-body">
-          <p class="claim"><strong>Finding 1 · A cropped device loses to a direct one.</strong> The current evidence does not decide this finding: same-area and equal-total-update direct controls have not run.</p>
-          <p class="body-copy">The table re-evaluates two saved student-model artifacts with the current Ceviche reader. The baseline and crop predate a change in the optical readout, so these current-reader values are not a matched comparison and do not establish a crop advantage or disadvantage.</p>
+          <p>Finding 1 · These saved designs use a revised readout. A fair comparison requires direct runs matched for area and compute.</p>
           <div class="table-wrap">
             <table class="result-table">
               <caption>Saved artifacts · current reader · 40 nm student model</caption>
@@ -523,15 +283,12 @@
               </tbody>
             </table>
           </div>
-          <p class="table-footnote">The saved crop reproduces under its original 6 November code revision. Next: run the pinned revision with paired baseline, crop, equal-compute direct and same-area fixed-mask arms.</p>
         </div>
       </details>
-
       <details class="experiment-detail" id="m03">
-        <summary><span>M03 · Silicon fill vs active support — Finding 3: path trend not decided</span><small>Saved final pair measured; no per-step fill snapshots</small></summary>
+        <summary><span>M03 · Silicon fill during shrinking</span><small>Open · Only final designs available</small></summary>
         <div class="experiment-detail-body">
-          <p class="claim"><strong>Finding 3 · Shrink paths fill up with silicon.</strong> The final pair shows the crop has lower overall silicon fill and lower active support than baseline. It does not show whether fill rose along the shrink path.</p>
-          <p class="body-copy">Binary material was reconstructed with the student Ceviche parameterization on the 176 × 176 design region. “Within active mask” is silicon fill among active pixels; eight crop silicon pixels lie outside the hard mask after blur/projection.</p>
+          <p>Finding 3 · The final crop has lower silicon fill and active area. Tracking fill during shrinking requires snapshots at each step.</p>
           <div class="table-wrap">
             <table class="result-table">
               <caption>Saved final density and mask readout · 40 nm student model</caption>
@@ -542,69 +299,36 @@
               </tbody>
             </table>
           </div>
-          <p class="table-footnote">The path result remains open until density and mask snapshots are recorded at declared update steps.</p>
         </div>
       </details>
-
       <details class="experiment-detail" id="m04">
-        <summary><span>M04 · Minimum-size pass band — Finding 5: running</span><small>Full-size jobs are running</small></summary>
+        <summary><span>M04 · Minimum device size</span><small>Running · Four sizes, 24 starts per size</small></summary>
         <div class="experiment-detail-body">
-          <p class="claim"><strong>Finding 5 · Smallest sizes found.</strong> The planned test checks direct optimization at 3.1, 3.2, 3.3 and 3.4 µm, with 24 starts per size. The M04 batch is running on Valar. No pass-band result is available yet.</p>
-          <p class="body-copy">The device specification is T &gt; −0.2 dB and XT &lt; −20 dB; both must hold on the freshly simulated binary design. The readout will report each size’s pass count out of 24 and classify it as all-pass, some-pass or no-pass.</p>
-          <p class="status-line"><span class="badge in-progress">Running</span> M04 is running on Valar; results are pending.</p>
+          <p>Finding 5 · Test 3.1, 3.2, 3.3 and 3.4 µm on Valar. Count binary devices meeting both limits at each size.</p>
         </div>
       </details>
-
       <details class="experiment-detail" id="m05">
-        <summary><span>M05 · Solver and readout audit — no result yet</span><small>Audit has not started</small></summary>
+        <summary><span>M05 · Solver validation</span><small>Not started</small></summary>
         <div class="experiment-detail-body">
-          <p class="claim"><strong>Code verification supporting the findings.</strong> No audit result has been collected yet.</p>
-          <p class="body-copy">Planned checks: replay stored campaigns; run a waveguide and binary-device smoke; compare adjoint gradients with finite differences; check squeeze-map port behavior; and report each numerical difference against its tolerance. Code replay and independent physics validation will be reported separately.</p>
-          <p class="status-line"><span class="badge unfinished">Not started</span></p>
+          <p>Replay stored runs and check waveguides, binary devices, gradients and port mapping against numerical tolerances.</p>
         </div>
       </details>
-
-      <section class="change-log" aria-labelledby="change-log-title">
-        <div class="section-heading">
-          <p class="eyebrow">Timestamped notes</p>
-          <h2 id="change-log-title">Experiment log</h2>
-          <p class="body-copy">
-            Experiment progress and results, recorded in Europe/Istanbul time.
-          </p>
+      <details class="experiment-detail">
+        <summary><span>Models and device limits</span></summary>
+        <div class="experiment-detail-body">
+          <p><strong>M01 and M04 · PI model.</strong> 25 nm FDFD. Binary devices must have weaker-channel transmission T &gt; −0.2 dB and worst crosstalk XT &lt; −20 dB.</p>
+          <p><strong>M02 and M03 · Student model.</strong> 40 nm Ceviche. Compare absolute values only within each model.</p>
         </div>
+      </details>
+      <details class="full-start-details">
+        <summary>Experiment log</summary>
         <ol class="timeline">
-          <li>
-            <time datetime="2026-12-29">29 Dec 2026</time>
-            <span class="log-kind">M04 batch started</span>
-            <p>The M04 batch is running on Valar. Results are pending.</p>
-          </li>
-<li>
-            <time datetime="2026-12-26T22:07:18+03:00">26 Dec 2026 · 22:07:18 TRT</time>
-            <span class="log-kind">Experiment result</span>
-            <p>M01 pilot readout: all 12 devices failed the placeholder device specification. Best-of-6 was −0.8177 dB and best-of-12 was −0.8128 dB, a preliminary 0.0049 dB improvement. The extended check remained undecided pending the best-of-96 comparison.</p>
-          </li>
-<li>
-            <time datetime="2026-12-27T11:51:02+03:00">27 Dec 2026 · 11:51:02 TRT</time>
-            <span class="log-kind">Project update</span>
-            <p>
-              Recorded that the M01 main batch finished on vHPC. The full
-              best-of-96 validation and result readout remain next.
-            </p>
-          </li>
-          <li>
-            <time datetime="2026-12-27T11:55:39+03:00">27 Dec 2026 · 11:55:39 TRT</time>
-            <span class="log-kind">Experiment result</span>
-            <p>
-              Added the complete M01 96-start readout. Best T is −0.7112 dB,
-              median T is −0.8971 dB, and 0/96 devices pass the spec. The extended check
-              is FAIL: the best-of-6 gap is 0.1065 dB, above the 0.10 dB limit.
-              Added all five cumulative macrochecks, family summaries and the
-              expandable per-start table.
-            </p>
-          </li>
+          <li>1 Jan 2027 · Separated the PI’s M01 check from the extended test.</li>
+          <li>29 Dec 2026 · M04 started on Valar.</li>
+          <li>27 Dec 2026 · M01 completed all 96 runs.</li>
+          <li>26 Dec 2026 · M01 completed the 12-run pilot.</li>
         </ol>
-      </section>
-
+      </details>
       <footer>
         <span>Device Footprint Checks</span>
         <a href="https://github.com/rseyfullayev/device_footprint_checks"
