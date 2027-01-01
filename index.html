@@ -30,6 +30,16 @@
           <p class="claim"><strong>Finding 2 supported.</strong> At 2.5 µm, the best transmission rose from −0.8597 to −0.8177 dB. The 0.0420 dB gain met the PI’s approximate 0.1 dB limit.</p>
           <p><strong>Extended check failed.</strong> From 6 to 96 starts, the gain was 0.1065 dB, exceeding the 0.10 dB limit by 0.0065 dB.</p>
           <p>Best T was −0.7112 dB and median T was −0.8971 dB. None of the 96 devices met both device limits.</p>
+          <details class="full-start-details">
+            <summary>Simulation settings</summary>
+            <ul>
+              <li><strong>Solver and grid.</strong> 2D H<sub>z</sub> FDFD for a two-channel demultiplexer. The 2.5 µm square contains 100 × 100 pixels at 25 nm each.</li>
+              <li><strong>Optics.</strong> Effective TE core indices are approximately 2.857 at 1530 nm (lower port) and 2.838 at 1570 nm (upper port). The oxide index is 1.444.</li>
+              <li><strong>Starts.</strong> 16 seeds per family, ordered by seed across grey, uniform, Perlin, smooth 3 px, smooth 8 px and multiscale patterns.</li>
+              <li><strong>Optimisation.</strong> 3,000 Adam updates per start with a step size of 0.02. A 100 nm radius conic filter precedes tanh projection at 0.5. Sharpness β doubles every 50 updates from 1 to 64.</li>
+              <li><strong>Scoring.</strong> Threshold the final filtered density at 0.5 and simulate the binary device again. Rank by weaker-channel transmission (T) and record the worst crosstalk (XT) separately.</li>
+            </ul>
+          </details>
         <details class="full-start-details">
           <summary>Pilot and convergence data</summary>
         <div class="pilot-results">
