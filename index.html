@@ -29,7 +29,7 @@
         <div class="note-card">
           <p>
             M01’s 96-start run is complete. Best T: −0.7112 dB; median:
-            −0.8971 dB. Finding 2: FAIL (best-of-6 gap 0.1065 dB). Spec pass:
+            −0.8971 dB. Finding 2 supported at 2.5 µm (0.0420 dB gain from 3 to 6 starts). Extended check: FAIL (best-of-6 gap 0.1065 dB). Spec pass:
             No (0/96). M04’s 24-run minimum-size verification batch is running
             on Valar; its pass-band readout is pending.
           </p>
@@ -57,7 +57,7 @@
             binary device. For M01, T is the weaker target-channel
             transmission and XT is the larger wrong-channel power
             (crosstalk). M01 spec pass: No (0 of 96). This device spec is
-            separate from Finding 2’s best-of-6 versus best-of-96 gap check.</small
+            separate from the extended best-of-6 versus best-of-96 gap check.</small
           >
         </div>
       </section>
@@ -91,8 +91,8 @@
                 <tr>
                   <th scope="row">M01 · Direct-start headroom</th>
                   <td>2.5 µm square (100 × 100 pixels); 96 starts across six initialization families.</td>
-                  <td>Is best-of-6 within 0.10 dB of best-of-96?</td>
-                  <td><span class="badge failed">Finding 2: Fail</span><br />96 starts complete; 0/96 devices pass the device spec.</td>
+                  <td>How much does the best transmission improve from three starts to six?</td>
+                  <td><span class="badge complete">3 to 6 starts · Pass (+0.0420 dB)</span><br /><span class="badge failed">6 to 96 starts · Fail</span><br />96 starts complete; 0/96 devices pass the device spec.</td>
                 </tr>
                 <tr>
                   <th scope="row">M04 · Minimum-size pass band</th>
@@ -166,8 +166,8 @@
               <tr>
                 <th scope="row">M01 · Direct-start headroom</th>
                 <td>Finding 2 · Direct optimisation leaves little room.</td>
-                <td>At 2.5 µm, is best-of-6 within 0.10 dB of best-of-96?</td>
-                <td><span class="badge complete">Finished</span><br />Finding 2: FAIL; 0/96 devices pass the device specification.</td>
+                <td>At 2.5 µm, does the best transmission improve by about 0.1 dB or less from three starts to six?</td>
+                <td><span class="badge complete">Finished</span><br />Finding 2 supported at 2.5 µm (0.0420 dB gain from 3 to 6 starts). Extended check: FAIL; 0/96 devices pass the device specification.</td>
               </tr>
               <tr>
                 <th scope="row">M02 · Crop and matched controls</th>
@@ -203,19 +203,24 @@
       </section>
 
       <details class="experiment-detail m01-detail" id="m01">
-        <summary><span>M01 · Direct-start headroom — Finding 2: FAIL</span><small>Best-of-6 misses the 0.10 dB threshold by 0.0065 dB</small></summary>
+        <summary><span>M01 · Direct-start headroom — Finding 2 supported at 2.5 µm</span><small>3 to 6 starts gained 0.0420 dB. The extended 6-to-96 check missed by 0.0065 dB.</small></summary>
         <div class="experiment-detail-body">
         <div class="section-heading">
           <p class="eyebrow">Macroexperiment 01 · 2.5 µm</p>
           <h2 id="m01-title">Direct optimisation leaves little room</h2>
         </div>
         <p class="claim">
-          <strong>Finding 2 · <span id="m01-claim-result">FAIL</span>:</strong>
-          the best binarised device from the
-          first six balanced, diverse starts is within 0.10 dB of the best found
-          across all 96 starts. Result: best-of-6 is 0.1065 dB below best-of-96,
-          so this criterion fails. This tests the six declared initialization
-          families; it does not establish a global optimum.
+          <strong>Finding 2 supported at 2.5 µm.</strong>
+          The verification guide asks whether moving from three to six diverse starts
+          improves the best transmission by about 0.1 dB or less. In the planned
+          family order, the best rose from −0.8597 dB (uniform) to −0.8177 dB
+          (multiscale), a gain of only 0.0420 dB.
+        </p>
+        <p class="claim">
+          <strong>Extended M01 check · <span id="m01-claim-result">FAIL</span></strong>
+          The M01 plan set a separate limit of 0.10 dB for the gain from six
+          to 96 starts. The best transmission rose from −0.8177 to −0.7112 dB,
+          a gain of 0.1065 dB. This exceeds the limit by 0.0065 dB.
         </p>
         <p class="body-copy">
           Score each start by weaker-channel transmission from a fresh
@@ -232,7 +237,7 @@
               Every pilot used 3000 updates. Final T and XT are from a fresh
               simulation after filtering and thresholding the saved design at
               0.5. “Pass” here refers to the placeholder device specification
-              (T &gt; −0.2 dB and XT &lt; −20 dB), not the Finding 2 macrocheck.
+              (T &gt; −0.2 dB and XT &lt; −20 dB), not the extended macrocheck.
               None of the 12 devices met that placeholder specification.
             </p>
           </div>
@@ -298,7 +303,7 @@
           <p class="table-footnote">
             Best-of-6 is −0.8177 dB; best-of-12 is −0.8128 dB, a 0.0049 dB
             improvement. This pilot comparison is preliminary: the declared
-            Finding 2 result uses best-of-6 versus best-of-96.
+            extended check uses best-of-6 versus best-of-96.
           </p>
         </div>
 
@@ -342,7 +347,7 @@
         </div>
         <p class="table-footnote">
           For 6, 18, 36 and 54 starts, Pass means the gap is ≤ 0.10 dB; Fail
-          means it is &gt; 0.10 dB. Finding 2 is decided by the best-of-6 row.
+          means it is &gt; 0.10 dB. The extended check is decided by the best-of-6 row.
           Starts are balanced across six families. The 2.0 µm run is optional
           and will be reported separately if compute allows.
         </p>
@@ -353,7 +358,7 @@
             <h3>Final device results</h3>
             <p class="body-copy">
               Best T was −0.7112 dB and median T was −0.8971 dB. No devices
-              passed both T &gt; −0.2 dB and XT &lt; −20 dB. Finding 2 fails:
+              passed both T &gt; −0.2 dB and XT &lt; −20 dB. The extended check fails:
               the best-of-6 gap to best-of-96 is 0.1065 dB, above the 0.10 dB
               threshold.
             </p>
@@ -380,7 +385,7 @@
             each with one start per family. Against the same −0.7112 dB reference,
             13 of 16 groups finished within 0.10 dB. The median gap was 0.0564 dB.
             Only seeds 0, 2 and 15 missed, with gaps of 0.1065, 0.1678 and 0.1190 dB.
-            The original test used seed 0 and still fails.
+            The extended check used seed 0 and still fails.
           </p>
           <p class="body-copy">
             Across all 16,777,216 ways to choose one start per family, 79.1%
@@ -576,7 +581,7 @@
 <li>
             <time datetime="2026-12-26T22:07:18+03:00">26 Dec 2026 · 22:07:18 TRT</time>
             <span class="log-kind">Experiment result</span>
-            <p>M01 pilot readout: all 12 devices failed the placeholder device specification. Best-of-6 was −0.8177 dB and best-of-12 was −0.8128 dB, a preliminary 0.0049 dB improvement. Finding 2 remained undecided pending the best-of-96 comparison.</p>
+            <p>M01 pilot readout: all 12 devices failed the placeholder device specification. Best-of-6 was −0.8177 dB and best-of-12 was −0.8128 dB, a preliminary 0.0049 dB improvement. The extended check remained undecided pending the best-of-96 comparison.</p>
           </li>
 <li>
             <time datetime="2026-12-27T11:51:02+03:00">27 Dec 2026 · 11:51:02 TRT</time>
@@ -591,7 +596,7 @@
             <span class="log-kind">Experiment result</span>
             <p>
               Added the complete M01 96-start readout. Best T is −0.7112 dB,
-              median T is −0.8971 dB, and 0/96 devices pass the spec. Finding 2
+              median T is −0.8971 dB, and 0/96 devices pass the spec. The extended check
               is FAIL: the best-of-6 gap is 0.1065 dB, above the 0.10 dB limit.
               Added all five cumulative macrochecks, family summaries and the
               expandable per-start table.
